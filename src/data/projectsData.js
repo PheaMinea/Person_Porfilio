@@ -1,65 +1,70 @@
+
+import web1 from "../image/Web1.png";
+import web2 from "../image/Web2.png";
+import web3 from "../image/Web3.png";
+
 export const projectsData = [
   {
     id: 1,
     num: "01",
     category: {
-      en: "Full-Stack Educational Ecosystem",
-      kh: "ប្រព័ន្ធគ្រប់គ្រងការអប់រំ Full-Stack"
+      en: "Frontend Development",
+      kh: "ហាងលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត"
     },
     title: {
-      en: "SC Academy Platform",
-      kh: "ប្រព័ន្ធគ្រប់គ្រងសាលារៀន SC Academy"
+      en: "Online Electronics Phone Store",
+      kh: "ហាងលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត"
     },
     description: {
-      en: "Architected a comprehensive full-stack educational management platform featuring a secure admin dashboard, role-based access control, and a public-facing portal.",
-      kh: "អភិវឌ្ឍប្រព័ន្ធគ្រប់គ្រងការអប់រំពេញលេញ ដែលរួមមានផ្ទាំងគ្រប់គ្រងទិន្នន័យ ប្រព័ន្ធសុវត្ថិភាពកំណត់សិទ្ធិអ្នកប្រើប្រាស់ និងគេហទំព័រសាធារណៈសម្រាប់ស្ថាប័នសិក្សា។"
+      en: "Developed an e-commerce platform for selling electronic phones online, featuring a user-friendly interface, product catalog, shopping cart, and secure checkout process.",
+      kh: "អភិវឌ្ឍប្រព័ន្ធលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត ដែលមានចំណុចប្រទាក់ងាយស្រួលប្រើ បញ្ជីផលិតផល កន្ត្រកទំនិញ និងប្រព័ន្ធទូទាត់ប្រាក់។"
     },
-    techStack: ["React", "Node.js", "Laravel", "MySQL", "Tailwind CSS"],
-    image: "/assets/sc-academy.jpg",
+    techStack: ["React", "Tailwind CSS"],
+    image: web1,
     fallbackImage: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
-    liveLink: "https://mineadev.online",
+    liveLink: "https://ecommerce-phone-seven.vercel.app/",
     githubLink: "#"
   },
   {
     id: 2,
     num: "02",
     category: {
-      en: "Generative AI Desktop Engine",
-      kh: "កម្មវិធី AI Desktop ស្វ័យប្រវត្តិ"
+      en: "Frontend Development",
+      kh: "Website ដឹកជញ្ជូនម្ហូបអាហារ"
     },
     title: {
-      en: "movie-story-ai",
-      kh: "កម្មវិធីសង្ខេបរឿង AI (movie-story-ai)"
+      en: "Food Delivery Website",
+      kh: "វេបសាយដឹកជញ្ជូនម្ហូបអាហារ"
     },
     description: {
-      en: "Engineered an automated desktop utility leveraging AI models to streamline multimedia summarization and content generation workflows.",
-      kh: "បង្កើតកម្មវិធីកុំព្យូទ័រដោយប្រើប្រាស់បច្ចេកវិទ្យាបញ្ញាសិប្បនិម្មិត (AI) ដើម្បីសម្រួលដល់ដំណើរការសង្ខេបសាច់រឿង និងការផលិតមាតិកាដោយស្វ័យប្រវត្តិ។"
+      en: "Developed an E-commerce food delivery website that allows users to browse and order food from various restaurants, featuring a responsive design, menu management, and secure payment options.",
+      kh: "អភិវឌ្ឍវេបសាយដឹកជញ្ជូនម្ហូបអាហារ ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់អាចស្វែងរក និងបញ្ជាទិញម្ហូបពីភោជនីយដ្ឋានផ្សេងៗ។"
     },
-    techStack: ["Electron", "React", "FastAPI", "Faster Whisper", "Gemini API"],
-    image: "/assets/movie-ai.jpg",
-    fallbackImage: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80",
-    liveLink: "",
-    githubLink: "https://github.com/yourusername/movie-story-ai"
+    techStack: ["React", "Tailwind CSS"],
+    image: web2,
+    fallbackImage: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?auto=format&fit=crop&w=800&q=80",
+    liveLink: "https://ecommerce-foods-v3h6.vercel.app/",
+    githubLink: "#"
   },
   {
     id: 3,
     num: "03",
     category: {
-      en: "Real-Time Telemetry & Metrics",
-      kh: "ផ្ទាំងវិភាគទិន្នន័យអាជីវកម្មទាន់ហេតុការណ៍"
+      en: "Frontend Development",
+      kh: "Website លក់សម្លៀកបំពាក់"
     },
     title: {
-      en: "Enterprise Analytics Suite",
-      kh: "ប្រព័ន្ធគ្រប់គ្រង និងវិភាគទិន្នន័យពាណិជ្ជកម្ម"
+      en: "Clothing E-commerce Website",
+      kh: "វេបសាយលក់សម្លៀកបំពាក់"
     },
     description: {
-      en: "Engineered a high-throughput enterprise dashboard delivering real-time revenue analytics, automated inventory tracking, and mission-critical metrics.",
-      kh: "អភិវឌ្ឍផ្ទាំងគ្រប់គ្រងទិន្នន័យកម្រិតសហគ្រាស ដែលផ្តល់នូវការវិភាគចំណូលទាន់ហេតុការណ៍ ការតាមដានស្តុកទំនិញស្វ័យប្រវត្តិ និងរបាយការណ៍អាជីវកម្មសំខាន់ៗ។"
+      en: "Developed a modern Clothing E-commerce website that allows users to browse and purchase fashion products, including men's, women's, and kids' clothing. Features include responsive design, product categories, product filtering, shopping cart, wishlist, and an intuitive shopping experience.",
+      kh: "អភិវឌ្ឍវេបសាយលក់សម្លៀកបំពាក់ទំនើប ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់អាចស្វែងរក និងទិញសម្លៀកបំពាក់សម្រាប់បុរស ស្ត្រី និងកុមារ។ មានមុខងារបែងចែកប្រភេទផលិតផល ត្រងផលិតផល កន្ត្រកទំនិញ និងបញ្ជីផលិតផលដែលចូលចិត្ត។"
     },
-    techStack: ["React", "Tailwind CSS", "Node.js", "SQL Server"],
-    image: "/assets/analytics-suite.jpg",
-    fallbackImage: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
-    liveLink: "https://mineadev.online",
-    githubLink: "https://github.com"
+    techStack: ["React", "Tailwind CSS"],
+    image: web3,
+    fallbackImage: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+    liveLink: "https://ecommere-cloth-cpy3.vercel.app/",
+    githubLink: "#"
   }
 ];

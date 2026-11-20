@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { ExternalLink, ArrowRight } from 'lucide-react';
 import { GithubIcon } from './Icons';
@@ -17,6 +17,11 @@ const ProjectCard = ({ project }) => {
   const { language, isKhmer } = usePortfolio();
   const [imgSrc, setImgSrc] = useState(project.image);
   const cardRef = useRef(null);
+
+  // Keep the displayed image in sync if this card receives another project.
+  useEffect(() => {
+    setImgSrc(project.image);
+  }, [project.image]);
 
   // 3D Tilt Hover Physics
   const x = useMotionValue(0);
@@ -54,7 +59,7 @@ const ProjectCard = ({ project }) => {
   const description = project.description?.[language] || project.description?.en || project.description;
   const category = project.category?.[language] || project.category?.en || 'Project';
 
-  const hasLiveLink = Boolean(project.liveLink && project.liveLink !== '#' && project.liveLink.trim() !== '');
+  const hasLiveLink = Boolean(project.liveLink && project.liveLink.trim() !== '');
   const hasGithubLink = Boolean(project.githubLink && project.githubLink !== '#' && project.githubLink.trim() !== '');
 
   return (
@@ -75,6 +80,7 @@ const ProjectCard = ({ project }) => {
       {/* Thumbnail Image */}
       <div className="relative aspect-video w-full overflow-hidden bg-slate-100 dark:bg-slate-950">
         <img
+          key={imgSrc}
           src={imgSrc}
           alt={title}
           onError={() => {
