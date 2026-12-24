@@ -48,7 +48,7 @@ const Footer = () => {
           </div>
 
           {/* Copyright */}
-          <p className="text-xs text-slate-500 text-center md:text-right font-body">
+          <p className="text-xs text-slate-600 dark:text-slate-400 text-center md:text-right font-body">
             © {new Date().getFullYear()} Minea. {t.footer.copyright}
           </p>
         </div>

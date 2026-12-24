@@ -15,10 +15,10 @@ const Contact = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 42 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wider uppercase mb-2.5">
@@ -45,10 +45,10 @@ const Contact = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start max-w-5xl mx-auto">
           {/* Contact Details Card with Scroll Reveal */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 42 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
             className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-5"
           >
             <h3
@@ -73,7 +73,7 @@ const Contact = () => {
                   <Mail className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-500 tracking-wider font-heading">
+                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
                     {t.contact.email}
                   </p>
                   <a
@@ -90,7 +90,7 @@ const Contact = () => {
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-500 tracking-wider font-heading">
+                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
                     {t.contact.location}
                   </p>
                   <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white font-body">
@@ -104,7 +104,7 @@ const Contact = () => {
                   <Globe className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-500 tracking-wider font-heading">
+                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
                     {t.contact.platform}
                   </p>
                   <a
@@ -120,7 +120,7 @@ const Contact = () => {
             </div>
 
             <div className="pt-3.5 border-t border-slate-200/80 dark:border-slate-800/80">
-              <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block font-heading">
+              <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block font-heading">
                 {t.contact.affiliation}
               </span>
               <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5 font-body">
@@ -131,10 +131,10 @@ const Contact = () => {
 
           {/* Right Column: Contact Form with Telegram Dispatch */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 42 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: 'easeOut' }}
+            transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
             className="lg:col-span-7"
           >
             <ContactForm />

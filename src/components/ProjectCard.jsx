@@ -5,11 +5,11 @@ import { GithubIcon } from './Icons';
 import { usePortfolio } from '../context/PortfolioContext';
 
 export const projectItemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 42, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.5, ease: 'easeOut' },
+    transition: { duration: 0.65, ease: 'easeOut' },
   },
 };
 
@@ -73,8 +73,8 @@ const ProjectCard = ({ project }) => {
         rotateY,
         transformStyle: 'preserve-3d',
       }}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.25, ease: 'easeOut' }}
+      whileHover={{ y: -10, scale: 1.025 }}
+      transition={{ type: 'spring', stiffness: 300, damping: 18 }}
       className="group rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 overflow-hidden flex flex-col justify-between hover:border-violet-500/80 shadow-sm hover:shadow-[0_20px_45px_-10px_rgba(139,92,246,0.25)] transition-colors duration-300 relative"
     >
       {/* Thumbnail Image */}

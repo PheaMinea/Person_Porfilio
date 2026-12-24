@@ -9,6 +9,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import backgroundVideo from './Video/13495-248644905.mp4';
 
 function AppContent() {
   return (
@@ -16,8 +17,21 @@ function AppContent() {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: 0.6 }}
-      className="relative min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 selection:bg-violet-600 selection:text-white font-body antialiased transition-colors duration-300 overflow-x-hidden"
+      className="relative min-h-screen text-slate-900 dark:text-slate-100 selection:bg-violet-600 selection:text-white font-body antialiased transition-colors duration-300 overflow-x-clip"
     >
+      {/* Full page video background */}
+      <video
+        className="fixed inset-0 z-0 h-full w-full object-cover"
+        src={backgroundVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-hidden="true"
+      />
+      <div className="fixed inset-0 z-[1] bg-slate-50/75 dark:bg-slate-950/75 pointer-events-none transition-colors duration-300" aria-hidden="true" />
+
       {/* Custom Glowing Cursor (Hidden on Mobile) */}
       <CustomCursor />
 
@@ -26,7 +40,7 @@ function AppContent() {
           1. Subtle Tech Grid Pattern Overlay (5% opacity)
           2. Ambient Glowing Mesh Gradients (Corners & Center)
           ========================================================================= */}
-      <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+      <div className="fixed inset-0 pointer-events-none z-[2] overflow-hidden" aria-hidden="true">
         {/* Subtle Linear Tech Grid Pattern */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:32px_32px]" />
 

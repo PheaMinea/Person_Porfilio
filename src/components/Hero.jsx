@@ -61,19 +61,19 @@ const containerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
+      staggerChildren: 0.16,
+      delayChildren: 0.15,
     },
   },
 };
 
 const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 38 },
   visible: {
     opacity: 1,
     y: 0,
     transition: {
-      duration: 0.55,
+      duration: 0.7,
       ease: 'easeOut',
     },
   },
@@ -297,7 +297,7 @@ const Hero = () => {
               variants={itemVariants}
               className="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-4"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-heading">
+              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 font-heading">
                 Tech Stack:
               </span>
               <div className="flex items-center gap-3">
@@ -324,8 +324,8 @@ const Hero = () => {
               ========================================================================= */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
             <motion.div
-              animate={{ y: [-15, 15, -15] }}
-              transition={{ repeat: Infinity, duration: 5, ease: 'easeInOut' }}
+              animate={{ y: [-22, 22, -22], rotate: [-1.5, 1.5, -1.5] }}
+              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
               className="relative"
             >
               {/* Strong Pulsing Radial Ambient Glow: blur-[100px], bg-violet-600/35 */}

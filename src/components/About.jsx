@@ -14,11 +14,11 @@ const cardContainerVariants = {
 };
 
 const cardItemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 42, scale: 0.97 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: 'easeOut' },
+    transition: { duration: 0.65, ease: 'easeOut' },
   },
 };
 
@@ -37,10 +37,10 @@ const About = () => {
           
           {/* Left Column: Narrative with Scroll Reveal */}
           <motion.div
-            initial={{ opacity: 0, y: 25 }}
+            initial={{ opacity: 0, y: 42 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: 'easeOut' }}
+            transition={{ duration: 0.7, ease: 'easeOut' }}
             className="lg:col-span-6 space-y-4 sm:space-y-5"
           >
             {/* Tag */}
@@ -105,8 +105,8 @@ const About = () => {
                   <motion.div
                     key={index}
                     variants={cardItemVariants}
-                    whileHover={{ scale: 1.025, y: -3 }}
-                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    whileHover={{ scale: 1.045, y: -8 }}
+                    transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                     className="p-5 sm:p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 hover:border-violet-500/70 shadow-sm hover:shadow-lg hover:shadow-violet-500/10 cursor-default group transition-all duration-300"
                   >
                     {/* Violet Icon Container */}
@@ -124,7 +124,7 @@ const About = () => {
                     </h3>
 
                     {/* Card Subtitle */}
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-body leading-relaxed">
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 font-body leading-relaxed">
                       {card.subtitle}
                     </p>
                   </motion.div>

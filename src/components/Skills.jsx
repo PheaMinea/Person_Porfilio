@@ -17,17 +17,17 @@ const gridContainerVariants = {
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.1,
+      staggerChildren: 0.14,
     },
   },
 };
 
 const gridItemVariants = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 42, scale: 0.96 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.45, ease: 'easeOut' },
+    transition: { duration: 0.65, ease: 'easeOut' },
   },
 };
 
@@ -42,10 +42,10 @@ const Skills = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Heading with Scroll Reveal */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={{ opacity: 0, y: 42 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.5, ease: 'easeOut' }}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
           className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wider uppercase mb-2.5">
@@ -85,8 +85,8 @@ const Skills = () => {
               <motion.div
                 key={category.id}
                 variants={gridItemVariants}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.2 }}
+                whileHover={{ y: -8, scale: 1.025 }}
+                transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                 className={`${colSpanClass} p-5 sm:p-6 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 hover:border-violet-500/50 hover:shadow-lg hover:shadow-violet-500/5 transition-all duration-300 flex flex-col justify-between group`}
               >
                 <div>
@@ -103,7 +103,7 @@ const Skills = () => {
                       >
                         {category.title}
                       </h3>
-                      <span className="text-xs text-slate-500 dark:text-slate-400 font-body">
+                      <span className="text-xs text-slate-600 dark:text-slate-400 font-body">
                         {category.skills.length} {isKhmer ? 'បច្ចេកវិទ្យា' : 'technologies'}
                       </span>
                     </div>
