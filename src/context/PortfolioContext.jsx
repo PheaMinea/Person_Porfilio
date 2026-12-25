@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect } from 'react';
 
 export const translations = {
   en: {
@@ -308,13 +308,6 @@ export const translations = {
 const PortfolioContext = createContext();
 
 export const PortfolioProvider = ({ children }) => {
-  const [theme, setTheme] = useState(() => {
-    if (typeof window !== 'undefined') {
-      return localStorage.getItem('portfolio_theme') || 'dark';
-    }
-    return 'dark';
-  });
-
   const [language, setLanguage] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('portfolio_lang') || 'en';
@@ -323,21 +316,15 @@ export const PortfolioProvider = ({ children }) => {
   });
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
-    }
-    localStorage.setItem('portfolio_theme', theme);
-  }, [theme]);
+    document.documentElement.classList.add('dark');
+    localStorage.setItem('portfolio_theme', 'dark');
+  }, []);
 
   useEffect(() => {
     document.documentElement.lang = language === 'kh' ? 'km' : 'en';
     localStorage.setItem('portfolio_lang', language);
   }, [language]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
   const toggleLanguage = () => setLanguage((prev) => (prev === 'en' ? 'kh' : 'en'));
 
   const t = translations[language] || translations.en;
@@ -345,8 +332,6 @@ export const PortfolioProvider = ({ children }) => {
   return (
     <PortfolioContext.Provider
       value={{
-        theme,
-        toggleTheme,
         language,
         toggleLanguage,
         t,

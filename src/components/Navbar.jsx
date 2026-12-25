@@ -1,11 +1,11 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowRight, Menu, X, Sun, Moon, Globe } from 'lucide-react';
+import { ArrowRight, Menu, X, Globe } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const Navbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { theme, toggleTheme, language, toggleLanguage, t, isKhmer } = usePortfolio();
+  const { language, toggleLanguage, t, isKhmer } = usePortfolio();
 
   const navLinks = [
     { name: t.navbar.home, href: '#home' },
@@ -20,7 +20,7 @@ const Navbar = () => {
       initial={{ y: -30, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: 'easeOut' }}
-      className="sticky top-0 z-50 w-full bg-slate-50/75 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-colors duration-300"
+      className="sticky top-0 z-50 w-full bg-slate-950/90 backdrop-blur-md border-b border-slate-200/70 dark:border-slate-800 transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -71,24 +71,6 @@ const Navbar = () => {
               <Globe className="w-3.5 h-3.5 text-violet-500" />
               <span>{language === 'en' ? 'ខ្មែរ' : 'EN'}</span>
             </motion.button>
-
-            {/* Dark / Light Mode Toggle: Sun / Moon */}
-            <motion.button
-              onClick={toggleTheme}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.92 }}
-              type="button"
-              className="p-2 rounded-xl text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-300 dark:border-slate-700 transition-colors duration-200 shadow-sm cursor-pointer"
-              title={theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode'}
-              aria-label="Toggle theme"
-            >
-              {theme === 'light' ? (
-                <Moon className="w-4 h-4 text-slate-700" />
-              ) : (
-                <Sun className="w-4 h-4 text-amber-400" />
-              )}
-            </motion.button>
-
             {/* Solid Violet "Hire Me" Button */}
             <motion.a
               href="#contact"
@@ -113,20 +95,6 @@ const Navbar = () => {
             >
               {language === 'en' ? 'ខ្មែរ' : 'EN'}
             </button>
-
-            <button
-              onClick={toggleTheme}
-              type="button"
-              className="p-1.5 rounded-lg text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-900 border border-slate-300 dark:border-slate-700"
-              aria-label="Toggle theme"
-            >
-              {theme === 'light' ? (
-                <Moon className="w-4 h-4" />
-              ) : (
-                <Sun className="w-4 h-4 text-amber-400" />
-              )}
-            </button>
-
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               type="button"
@@ -147,7 +115,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="md:hidden overflow-hidden bg-slate-50/90 dark:bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-3 transition-colors"
+            className="md:hidden overflow-hidden bg-slate-950/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 pt-3 pb-6 space-y-3 transition-colors"
           >
             {navLinks.map((link) => (
               <a

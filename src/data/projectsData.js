@@ -1,7 +1,9 @@
-
+﻿
 import web1 from "../image/Web1.png";
 import web2 from "../image/Web2.png";
 import web3 from "../image/Web3.png";
+import web4 from "../image/Web4.png";
+import web5 from "../image/Web5.png";
 
 export const projectsData = [
   {
@@ -9,15 +11,15 @@ export const projectsData = [
     num: "01",
     category: {
       en: "Frontend Development",
-      kh: "ហាងលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត"
+      kh: "ការអភិវឌ្ឍផ្នែក Frontend"
     },
     title: {
       en: "Online Electronics Phone Store",
-      kh: "ហាងលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត"
+      kh: "វេបសាយលក់ទូរស័ព្ទ និងគ្រឿងអេឡិចត្រូនិច"
     },
     description: {
-      en: "Developed an e-commerce platform for selling electronic phones online, featuring a user-friendly interface, product catalog, shopping cart, and secure checkout process.",
-      kh: "អភិវឌ្ឍប្រព័ន្ធលក់ទូរស័ព្ទអេឡិចត្រូនិចតាមអ៊ីនធឺណិត ដែលមានចំណុចប្រទាក់ងាយស្រួលប្រើ បញ្ជីផលិតផល កន្ត្រកទំនិញ និងប្រព័ន្ធទូទាត់ប្រាក់។"
+      en: "Developed an e-commerce platform for selling electronic phones online, featuring a user-friendly interface, product catalog, shopping cart, product filtering, and a responsive design.",
+      kh: "អភិវឌ្ឍវេបសាយលក់ទូរស័ព្ទ និងគ្រឿងអេឡិចត្រូនិចតាមអ៊ីនធឺណិត ដែលមានចំណុចប្រទាក់ងាយស្រួលប្រើ បញ្ជីផលិតផល កន្ត្រកទំនិញ មុខងារត្រងផលិតផល និងការរចនាដែលអាចប្រើបានលើឧបករណ៍ផ្សេងៗ។"
     },
     techStack: ["React", "Tailwind CSS"],
     image: web1,
@@ -30,15 +32,15 @@ export const projectsData = [
     num: "02",
     category: {
       en: "Frontend Development",
-      kh: "Website ដឹកជញ្ជូនម្ហូបអាហារ"
+      kh: "ការអភិវឌ្ឍផ្នែក Frontend"
     },
     title: {
       en: "Food Delivery Website",
-      kh: "វេបសាយដឹកជញ្ជូនម្ហូបអាហារ"
+      kh: "វេបសាយបញ្ជាទិញ និងដឹកជញ្ជូនម្ហូបអាហារ"
     },
     description: {
-      en: "Developed an E-commerce food delivery website that allows users to browse and order food from various restaurants, featuring a responsive design, menu management, and secure payment options.",
-      kh: "អភិវឌ្ឍវេបសាយដឹកជញ្ជូនម្ហូបអាហារ ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់អាចស្វែងរក និងបញ្ជាទិញម្ហូបពីភោជនីយដ្ឋានផ្សេងៗ។"
+      en: "Developed a responsive food delivery website that allows users to browse restaurant menus, explore food categories, add meals to their cart, and place online orders through a modern user interface.",
+      kh: "អភិវឌ្ឍវេបសាយបញ្ជាទិញ និងដឹកជញ្ជូនម្ហូបអាហារ ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ស្វែងរកភោជនីយដ្ឋាន មើលមុខម្ហូប ជ្រើសរើសប្រភេទអាហារ បន្ថែមម្ហូបក្នុងកន្ត្រក និងធ្វើការបញ្ជាទិញតាមអ៊ីនធឺណិត។"
     },
     techStack: ["React", "Tailwind CSS"],
     image: web2,
@@ -51,20 +53,62 @@ export const projectsData = [
     num: "03",
     category: {
       en: "Frontend Development",
-      kh: "Website លក់សម្លៀកបំពាក់"
+      kh: "ការអភិវឌ្ឍផ្នែក Frontend"
     },
     title: {
       en: "Clothing E-commerce Website",
       kh: "វេបសាយលក់សម្លៀកបំពាក់"
     },
     description: {
-      en: "Developed a modern Clothing E-commerce website that allows users to browse and purchase fashion products, including men's, women's, and kids' clothing. Features include responsive design, product categories, product filtering, shopping cart, wishlist, and an intuitive shopping experience.",
-      kh: "អភិវឌ្ឍវេបសាយលក់សម្លៀកបំពាក់ទំនើប ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់អាចស្វែងរក និងទិញសម្លៀកបំពាក់សម្រាប់បុរស ស្ត្រី និងកុមារ។ មានមុខងារបែងចែកប្រភេទផលិតផល ត្រងផលិតផល កន្ត្រកទំនិញ និងបញ្ជីផលិតផលដែលចូលចិត្ត។"
+      en: "Developed a modern clothing e-commerce website that allows users to browse and purchase fashion products for men, women, and kids. Features include responsive design, product categories, filtering, shopping cart, wishlist, and product details.",
+      kh: "អភិវឌ្ឍវេបសាយលក់សម្លៀកបំពាក់ទំនើប ដែលអនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ស្វែងរក និងទិញសម្លៀកបំពាក់សម្រាប់បុរស ស្ត្រី និងកុមារ។ មានមុខងារបែងចែកប្រភេទផលិតផល ត្រងផលិតផល កន្ត្រកទំនិញ បញ្ជីផលិតផលដែលចូលចិត្ត និងព័ត៌មានលម្អិតអំពីផលិតផល។"
     },
     techStack: ["React", "Tailwind CSS"],
     image: web3,
     fallbackImage: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
     liveLink: "https://ecommere-cloth-cpy3.vercel.app/",
     githubLink: "#"
+  },
+  {
+    id: 4,
+    num: "04",
+    category: {
+      en: "Full Stack Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+    },
+    title: {
+      en: "Digital Library Management System",
+      kh: "ប្រព័ន្ធគ្រប់គ្រងបណ្ណាល័យឌីជីថល"
+    },
+    description: {
+      en: "Developed a digital library management system for managing books, categories, users, and borrowing activities. Includes role-based access control, book search, borrowing management, and an administrative dashboard.",
+      kh: "អភិវឌ្ឍប្រព័ន្ធគ្រប់គ្រងបណ្ណាល័យឌីជីថល សម្រាប់គ្រប់គ្រងសៀវភៅ ប្រភេទសៀវភៅ អ្នកប្រើប្រាស់ និងប្រតិបត្តិការខ្ចីសៀវភៅ។ មានមុខងារស្វែងរកសៀវភៅ គ្រប់គ្រងការខ្ចីសៀវភៅ កំណត់សិទ្ធិអ្នកប្រើប្រាស់ និងផ្ទាំងគ្រប់គ្រង Admin។"
+    },
+    techStack: ["C#", "ASP.NET Core", "Entity Framework Core", "MySQL"],
+    image: web4,
+    fallbackImage: web4,
+    liveLink: "#",
+    githubLink: "https://github.com/PheaMinea/LibraryManagementSyste.git"
+  },
+  {
+    id: 5,
+    num: "05",
+    category: {
+      en: "Full Stack Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+    },
+    title: {
+      en: "Clothing E-commerce Website",
+      kh: "វេបសាយពាណិជ្ជកម្មអនឡាញលក់សម្លៀកបំពាក់"
+    },
+    description: {
+      en: "Designed and developed a clothing e-commerce website where customers can browse fashion products, explore categories, filter items, add products to their cart, and manage wishlists through a responsive and user-friendly interface.",
+      kh: "រចនា និងអភិវឌ្ឍវេបសាយលក់សម្លៀកបំពាក់ ដែលអនុញ្ញាតឲ្យអតិថិជនស្វែងរកផលិតផល មើលប្រភេទសម្លៀកបំពាក់ ត្រងផលិតផល បន្ថែមទំនិញទៅកន្ត្រក និងរក្សាទុកផលិតផលដែលចូលចិត្ត តាមរយៈចំណុចប្រទាក់ងាយស្រួលប្រើ និងឆបគ្នាលើឧបករណ៍ផ្សេងៗ។"
+    },
+    techStack: ["Python", "FastAPI", "MySQL", "React.js", "Tailwind CSS", "CSS"],
+    image: web5,
+    fallbackImage: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
+    liveLink: "#",
+    githubLink: "https://github.com/PheaMinea/Clothing-E-commerce.git"
   }
 ];

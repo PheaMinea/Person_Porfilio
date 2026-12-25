@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PortfolioProvider } from './context/PortfolioContext';
 import CustomCursor from './components/CustomCursor';
@@ -30,7 +30,7 @@ function AppContent() {
         preload="metadata"
         aria-hidden="true"
       />
-      <div className="fixed inset-0 z-[1] bg-slate-50/75 dark:bg-slate-950/75 pointer-events-none transition-colors duration-300" aria-hidden="true" />
+      <div className="fixed inset-0 z-[1] bg-slate-950/75 pointer-events-none transition-colors duration-300" aria-hidden="true" />
 
       {/* Custom Glowing Cursor (Hidden on Mobile) */}
       <CustomCursor />
