@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Download, ArrowRight, Mail, MapPin, Terminal, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { GithubIcon, LinkedinIcon } from './Icons';
+import cvPdf from '../CV/Phea Minea (Backend developer (internship)).pdf';
 
 const getGraphemeSegments = (text) => {
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
@@ -217,8 +218,8 @@ const Hero = () => {
               </a>
 
               <a
-                href="#contact"
-                onClick={() => window.print()}
+                href={cvPdf}
+                download="Phea_Minea_CV.pdf"
                 className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-zinc-800 dark:text-zinc-200 bg-white dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.1] hover:border-zinc-300 dark:hover:border-white/[0.22] hover:bg-zinc-50 dark:hover:bg-white/[0.08] transition-all duration-200 font-heading text-sm sm:text-base shadow-sm dark:shadow-none"
               >
                 <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
