@@ -8,7 +8,7 @@ const Contact = () => {
   const { t, isKhmer } = usePortfolio();
   const [copied, setCopied] = useState(false);
 
-  const emailAddress = 'contact@mineadev.online';
+  const emailAddress = 'mineaphea737@gmail.com';
 
   const handleCopyEmail = async () => {
     try {
@@ -83,7 +83,9 @@ const Contact = () => {
                       {t.contact.email}
                     </p>
                     <a
-                      href={`mailto:${emailAddress}`}
+                      href={`https://mail.google.com/mail/?view=cm&fs=1&to=${emailAddress}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
                       className="text-sm font-medium text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors truncate block"
                     >
                       {emailAddress}

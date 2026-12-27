@@ -68,9 +68,11 @@ const Footer = () => {
               <LinkedinIcon className="w-4 h-4" />
             </a>
             <a
-              href="mailto:contact@mineadev.online"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=mineaphea737@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="p-2 rounded-lg bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.07] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.18] transition-colors"
-              aria-label="Email"
+              aria-label="Email via Gmail"
             >
               <Mail className="w-4 h-4" />
             </a>

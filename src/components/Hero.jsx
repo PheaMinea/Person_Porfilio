@@ -245,8 +245,10 @@ const Hero = () => {
                   <LinkedinIcon className="w-4 h-4" />
                 </a>
                 <a
-                  href="mailto:contact@mineadev.online"
-                  aria-label="Email"
+                  href="https://mail.google.com/mail/?view=cm&fs=1&to=mineaphea737@gmail.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Email via Gmail"
                   className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] hover:bg-zinc-50 dark:hover:bg-white/[0.07] transition-all"
                 >
                   <Mail className="w-4 h-4" />
