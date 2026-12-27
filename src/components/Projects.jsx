@@ -1,68 +1,90 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { usePortfolio } from '../context/PortfolioContext';
 import { projectsData } from '../data/projectsData';
 import ProjectCard from './ProjectCard';
 
-const projectContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.18,
-    },
-  },
-};
-
 const Projects = () => {
   const { t, isKhmer } = usePortfolio();
+  const [filter, setFilter] = useState('all');
+
+  const filters = [
+    { id: 'all', label: isKhmer ? 'ទាំងអស់' : 'All Projects' },
+    { id: 'frontend', label: 'Frontend' },
+    { id: 'fullstack', label: 'Full-Stack' },
+  ];
+
+  const filteredProjects = projectsData.filter((project) => {
+    if (filter === 'all') return true;
+    const catEn = (project.category?.en || '').toLowerCase();
+    if (filter === 'frontend') return catEn.includes('frontend');
+    if (filter === 'fullstack') return catEn.includes('full stack') || catEn.includes('full-stack');
+    return true;
+  });
 
   return (
     <section
       id="projects"
-      className="py-16 md:py-24 relative bg-transparent transition-colors duration-300 overflow-hidden"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-zinc-200/80 dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Heading with Scroll Reveal */}
+        {/* Section Header + Category Filter */}
         <motion.div
-          initial={{ opacity: 0, y: 42 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wider uppercase mb-2.5">
-            <span className="font-heading">{t.projects.tag}</span>
+          <div className="max-w-2xl space-y-3">
+            <div className="section-eyebrow">
+              <span>03</span>
+              <span className="text-indigo-300 dark:text-zinc-600">/</span>
+              <span>{t.projects.tag}</span>
+            </div>
+
+            <h2
+              className={`text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white font-heading tracking-tight ${
+                isKhmer ? 'leading-relaxed' : 'leading-tight'
+              }`}
+            >
+              {t.projects.heading}
+            </h2>
+
+            <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base font-body leading-relaxed">
+              {t.projects.subtext}
+            </p>
           </div>
 
-          <h2
-            className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white font-heading tracking-tight ${
-              isKhmer ? 'leading-relaxed' : 'leading-tight'
-            }`}
-          >
-            {t.projects.heading}
-          </h2>
-
-          <p
-            className={`mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base font-body max-w-xl mx-auto ${
-              isKhmer ? 'leading-relaxed' : 'leading-relaxed'
-            }`}
-          >
-            {t.projects.subtext}
-          </p>
+          {/* Filter Pills */}
+          <div className="flex items-center gap-1.5 p-1 rounded-xl bg-zinc-100/90 dark:bg-white/[0.03] border border-zinc-200/80 dark:border-white/[0.07] self-start lg:self-end">
+            {filters.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setFilter(item.id)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all duration-200 font-heading cursor-pointer ${
+                  filter === item.id
+                    ? 'bg-zinc-900 dark:bg-white text-white dark:text-zinc-950 font-semibold shadow-sm'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </motion.div>
 
-        {/* 3-Column Grid of Project Cards (Separated Data & Component) */}
+        {/* 3-Column Modern Project Showcase Grid */}
         <motion.div
-          variants={projectContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.15 }}
+          layout
           className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
         >
-          {projectsData.map((project) => (
-            <ProjectCard key={project.id} project={project} />
-          ))}
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

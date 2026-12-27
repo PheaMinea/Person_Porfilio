@@ -8,19 +8,27 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['Poppins', 'Kantumruy Pro', 'sans-serif'],
-        body: ['Inter', 'Kantumruy Pro', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', '"Kantumruy Pro"', 'sans-serif'],
+        body: ['Inter', '"Kantumruy Pro"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
+        obsidian: {
+          950: '#09090B',
+          900: '#0F1016',
+          850: '#14151D',
+          800: '#1B1D27',
+        },
         electric: {
-          500: '#8B5CF6',
-          600: '#7C3AED',
-          700: '#6D28D9',
+          500: '#6366F1',
+          600: '#4F46E5',
+          700: '#4338CA',
         },
       },
       boxShadow: {
-        'violet-glow': '0 0 100px rgba(139, 92, 246, 0.5)',
-        'violet-sm': '0 0 25px rgba(139, 92, 246, 0.3)',
+        'glass': '0 1px 0 0 rgba(255, 255, 255, 0.06) inset, 0 20px 40px -20px rgba(0, 0, 0, 0.6)',
+        'glow-indigo': '0 0 60px -15px rgba(99, 102, 241, 0.35)',
+        'glow-sm': '0 0 24px -6px rgba(99, 102, 241, 0.3)',
       },
       keyframes: {
         'gradient-x': {

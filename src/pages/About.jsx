@@ -163,7 +163,7 @@ const About = () => {
               <h3 className="font-bold text-slate-900 text-base">Backend</h3>
             </div>
             <ul className="space-y-2">
-              {['Node.js', 'Express.js', 'PHP', 'Laravel', 'Python', 'FastAPI'].map((skill, i) => (
+              {['Node.js', 'Express.js', 'PHP', 'Laravel', 'Python', 'FastAPI', 'Java', 'Spring Boot', 'C#', 'ASP.NET'].map((skill, i) => (
                 <li key={i} className="flex items-center text-sm text-slate-700 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] mr-2 shrink-0" />
                   <span>{skill}</span>
@@ -179,7 +179,7 @@ const About = () => {
               <h3 className="font-bold text-slate-900 text-base">Databases</h3>
             </div>
             <ul className="space-y-2">
-              {['MySQL', 'SQL Server'].map((skill, i) => (
+              {['MySQL', 'SQL Server', 'Oracle', 'SQLite'].map((skill, i) => (
                 <li key={i} className="flex items-center text-sm text-slate-700 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-[#2563EB] mr-2 shrink-0" />
                   <span>{skill}</span>
@@ -198,6 +198,22 @@ const About = () => {
               {['Git', 'GitHub', 'Postman', 'VS Code'].map((skill, i) => (
                 <li key={i} className="flex items-center text-sm text-slate-700 font-medium">
                   <CheckCircle2 className="w-4 h-4 text-[#8B5CF6] mr-2 shrink-0" />
+                  <span>{skill}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Office & Productivity */}
+          <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div className="flex items-center gap-2.5 text-[#2563EB] mb-4">
+              <Wrench className="w-5 h-5" />
+              <h3 className="font-bold text-slate-900 text-base">Office & Productivity</h3>
+            </div>
+            <ul className="space-y-2">
+              {['Microsoft Office', 'Word', 'Excel', 'PowerPoint', 'Gmail', 'Google Drive', 'Google Docs', 'Google Slides'].map((skill, i) => (
+                <li key={i} className="flex items-center text-sm text-slate-700 font-medium">
+                  <CheckCircle2 className="w-4 h-4 text-[#2563EB] mr-2 shrink-0" />
                   <span>{skill}</span>
                 </li>
               ))}

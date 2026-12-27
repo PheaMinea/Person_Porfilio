@@ -5,35 +5,67 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #FAFAFA;
+    color-scheme: light;
+  }
+
+  html.dark {
+    background-color: #09090B;
+    color-scheme: dark;
   }
 
   body {
     font-family: 'Inter', 'Kantumruy Pro', sans-serif;
+    background-color: #FAFAFA;
+    color: #18181B;
+  }
+
+  .dark body {
+    background-color: #09090B;
+    color: #F4F4F5;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Poppins', 'Kantumruy Pro', sans-serif;
+    font-family: 'Plus Jakarta Sans', 'Kantumruy Pro', sans-serif;
   }
 }
 
-/* Custom scrollbar styling */
+@layer components {
+  .surface-card {
+    @apply bg-white/85 dark:bg-zinc-900/55 backdrop-blur-xl border border-zinc-200/80 dark:border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-16px_rgba(0,0,0,0.08)] dark:shadow-glass;
+  }
+
+  .surface-card-hover {
+    @apply hover:border-zinc-300 dark:hover:border-white/[0.16] hover:bg-white dark:hover:bg-zinc-900/75 hover:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1)] dark:hover:shadow-glass transition-all duration-300;
+  }
+
+  .section-eyebrow {
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-400/20 text-indigo-700 dark:text-indigo-300 text-[11px] font-mono font-medium tracking-widest uppercase;
+  }
+}
+
+/* Refined minimalist scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: transparent;
+  background: #FAFAFA;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #09090B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94A3B8;
+  background: #D4D4D8;
   border-radius: 9999px;
 }
 
 .dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #27272A;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8B5CF6;
+  background: #6366F1;
 }

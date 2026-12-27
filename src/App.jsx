@@ -1,7 +1,6 @@
 ﻿import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import { PortfolioProvider } from './context/PortfolioContext';
-import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -12,16 +11,29 @@ import Footer from './components/Footer';
 import backgroundVideo from './Video/13495-248644905.mp4';
 
 function AppContent() {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    restDelta: 0.001,
+  });
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.6 }}
-      className="relative min-h-screen text-slate-900 dark:text-slate-100 selection:bg-violet-600 selection:text-white font-body antialiased transition-colors duration-300 overflow-x-clip"
+      transition={{ duration: 0.5 }}
+      className="relative min-h-screen bg-[#FAFAFA] dark:bg-[#09090B] text-zinc-900 dark:text-zinc-100 selection:bg-indigo-500/20 selection:text-indigo-700 dark:selection:bg-indigo-500/30 dark:selection:text-indigo-200 font-body antialiased overflow-x-clip transition-colors duration-300"
     >
-      {/* Full page video background */}
+      {/* Top Scroll Progress Indicator */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-indigo-600 via-sky-500 to-emerald-500 dark:from-indigo-500 dark:via-sky-400 dark:to-emerald-400 origin-left z-[60] pointer-events-none"
+      />
+
+      {/* Subtle Ambient Background Video Layer */}
       <video
-        className="fixed inset-0 z-0 h-full w-full object-cover"
+        className="fixed inset-0 z-0 h-full w-full object-cover opacity-[0.05] dark:opacity-[0.14] saturate-50 transition-opacity duration-300"
         src={backgroundVideo}
         autoPlay
         muted
@@ -30,38 +42,31 @@ function AppContent() {
         preload="metadata"
         aria-hidden="true"
       />
-      <div className="fixed inset-0 z-[1] bg-slate-950/75 pointer-events-none transition-colors duration-300" aria-hidden="true" />
 
-      {/* Custom Glowing Cursor (Hidden on Mobile) */}
-      <CustomCursor />
+      {/* Light / Dark Depth Overlay */}
+      <div
+        className="fixed inset-0 z-[1] bg-gradient-to-b from-[#FAFAFA]/92 via-[#FAFAFA]/88 to-[#FAFAFA] dark:from-[#09090B]/90 dark:via-[#09090B]/85 dark:to-[#09090B] pointer-events-none transition-colors duration-300"
+        aria-hidden="true"
+      />
 
-      {/* =========================================================================
-          BACKGROUND EFFECTS & DEPTH (Fixed Background Layer)
-          1. Subtle Tech Grid Pattern Overlay (5% opacity)
-          2. Ambient Glowing Mesh Gradients (Corners & Center)
-          ========================================================================= */}
+      {/* Architectural Grid & Tasteful Ambient Spotlight Layer */}
       <div className="fixed inset-0 pointer-events-none z-[2] overflow-hidden" aria-hidden="true">
-        {/* Subtle Linear Tech Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#00000008_1px,transparent_1px),linear-gradient(to_bottom,#00000008_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,#ffffff07_1px,transparent_1px),linear-gradient(to_bottom,#ffffff07_1px,transparent_1px)] bg-[size:32px_32px]" />
+        {/* Crisp Micro-Grid */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(0,0,0,0.035)_1px,transparent_1px)] dark:bg-[linear-gradient(to_right,rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:radial-gradient(ellipse_80%_60%_at_50%_0%,#000_60%,transparent_100%)]" />
 
-        {/* Ambient Glowing Mesh Orb: Top-Right (Electric Violet bg-violet-600/10 to 20) */}
-        <div className="absolute -top-32 -right-32 w-[550px] h-[550px] rounded-full bg-violet-600/15 dark:bg-violet-600/20 blur-[130px]" />
+        {/* Subtle Top-Center Indigo Spotlight */}
+        <div className="absolute -top-48 left-1/2 -translate-x-1/2 w-[900px] h-[460px] rounded-full bg-indigo-500/[0.08] dark:bg-indigo-600/[0.11] blur-[140px]" />
 
-        {/* Ambient Glowing Mesh Orb: Bottom-Left (Deep Blue / Electric Violet) */}
-        <div className="absolute -bottom-32 -left-32 w-[550px] h-[550px] rounded-full bg-blue-600/10 dark:bg-blue-600/15 blur-[140px]" />
-
-        {/* Ambient Glowing Mesh Orb: Center Mid */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] rounded-full bg-violet-600/5 dark:bg-violet-600/10 blur-[150px]" />
+        {/* Subtle Bottom-Right Sky Accent */}
+        <div className="absolute -bottom-48 -right-32 w-[600px] h-[500px] rounded-full bg-sky-400/[0.08] dark:bg-sky-500/[0.06] blur-[150px]" />
       </div>
 
-      {/* Main Page Content Layer */}
-      <div className="relative z-10">
-        {/* Sticky Glassmorphic Navbar */}
+      {/* Main Content Layer */}
+      <div className="relative z-10 flex flex-col min-h-screen">
         <Navbar />
 
-        {/* Main Single-Page Sections with AnimatePresence */}
         <AnimatePresence mode="wait">
-          <main key="portfolio-main">
+          <main key="portfolio-main" className="flex-1">
             <Hero />
             <About />
             <Skills />
@@ -70,7 +75,6 @@ function AppContent() {
           </main>
         </AnimatePresence>
 
-        {/* Global Footer */}
         <Footer />
       </div>
     </motion.div>

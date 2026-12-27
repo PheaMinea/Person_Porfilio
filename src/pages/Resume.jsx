@@ -193,7 +193,7 @@ const Resume = () => {
                 Backend Engineering
               </h4>
               <div className="flex flex-wrap gap-2">
-                {['Node.js', 'Express.js', 'PHP', 'Laravel', 'Python', 'FastAPI'].map((skill, i) => (
+                {['Node.js', 'Express.js', 'PHP', 'Laravel', 'Python', 'FastAPI', 'Java', 'Spring Boot', 'C#', 'ASP.NET'].map((skill, i) => (
                   <span
                     key={i}
                     className="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-800 border border-slate-200 shadow-sm"
@@ -210,7 +210,7 @@ const Resume = () => {
                 Database Systems
               </h4>
               <div className="flex flex-wrap gap-2">
-                {['MySQL', 'SQL Server'].map((skill, i) => (
+                {['MySQL', 'SQL Server', 'Oracle', 'SQLite'].map((skill, i) => (
                   <span
                     key={i}
                     className="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-800 border border-slate-200 shadow-sm"
@@ -228,6 +228,23 @@ const Resume = () => {
               </h4>
               <div className="flex flex-wrap gap-2">
                 {['Git', 'GitHub', 'Postman', 'VS Code'].map((skill, i) => (
+                  <span
+                    key={i}
+                    className="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-800 border border-slate-200 shadow-sm"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            {/* Office & Productivity */}
+            <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200">
+              <h4 className="font-bold text-sm text-[#2563EB] uppercase tracking-wider mb-3">
+                Office & Productivity
+              </h4>
+              <div className="flex flex-wrap gap-2">
+                {['Microsoft Office', 'Word', 'Excel', 'PowerPoint', 'Gmail', 'Google Drive', 'Google Docs', 'Google Slides'].map((skill, i) => (
                   <span
                     key={i}
                     className="px-3 py-1.5 text-xs font-bold rounded-lg bg-white text-slate-800 border border-slate-200 shadow-sm"

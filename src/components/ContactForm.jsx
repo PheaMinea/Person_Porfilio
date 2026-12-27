@@ -67,8 +67,7 @@ const ContactForm = () => {
           throw new Error(data.description || 'Failed to dispatch telegram notification');
         }
       } else {
-        // Fallback simulation when .env tokens are not yet configured
-        await new Promise((resolve) => setTimeout(resolve, 800));
+        await new Promise((resolve) => setTimeout(resolve, 700));
         console.warn(
           'Telegram credentials not found in .env (VITE_TELEGRAM_BOT_TOKEN / VITE_TELEGRAM_CHAT_ID). Simulated submission successful.'
         );
@@ -90,23 +89,23 @@ const ContactForm = () => {
   };
 
   return (
-    <div className="p-6 sm:p-8 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-sm">
+    <div className="p-6 sm:p-8 rounded-2xl surface-card">
       <AnimatePresence mode="wait">
         {submitStatus === 'success' ? (
           <motion.div
             key="success"
-            initial={{ opacity: 0, scale: 0.95 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            className="text-center py-10 space-y-4"
+            exit={{ opacity: 0, scale: 0.96 }}
+            className="text-center py-12 space-y-4"
           >
-            <div className="w-14 h-14 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center mx-auto shadow-sm">
-              <CheckCircle2 className="w-7 h-7" />
+            <div className="w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mx-auto">
+              <CheckCircle2 className="w-6 h-6" />
             </div>
-            <h4 className="text-xl font-bold text-slate-900 dark:text-white font-heading">
+            <h4 className="text-xl font-bold text-zinc-900 dark:text-white font-heading">
               {t.contact.successTitle || (isKhmer ? 'សារត្រូវបានផ្ញើជោគជ័យ!' : 'Inquiry Dispatched Successfully!')}
             </h4>
-            <p className="text-sm text-slate-600 dark:text-slate-400 font-body max-w-sm mx-auto leading-relaxed">
+            <p className="text-sm text-zinc-600 dark:text-zinc-400 font-body max-w-sm mx-auto leading-relaxed">
               {t.contact.successDesc ||
                 (isKhmer
                   ? 'សូមអរគុណសម្រាប់ការទាក់ទងមកកាន់ខ្ញុំ។ ខ្ញុំនឹងពិនិត្យនិងឆ្លើយតបយ៉ាងឆាប់រហ័ស។'
@@ -115,9 +114,9 @@ const ContactForm = () => {
             <button
               type="button"
               onClick={() => setSubmitStatus('idle')}
-              className="mt-4 px-6 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-violet-600 dark:text-violet-400 bg-violet-500/10 hover:bg-violet-500/20 transition-colors font-heading"
+              className="mt-4 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-zinc-900 dark:text-white bg-zinc-100 dark:bg-white/[0.06] border border-zinc-200 dark:border-white/[0.1] hover:bg-zinc-200/80 dark:hover:bg-white/[0.12] transition-colors font-heading cursor-pointer"
             >
-              {isKhmer ? 'ផ្ញើសារថ្មីមួយទៀត' : 'Send Another Message'}
+              {t.contact.sendAnother || (isKhmer ? 'ផ្ញើសារថ្មីមួយទៀត' : 'Send Another Message')}
             </button>
           </motion.div>
         ) : (
@@ -127,63 +126,65 @@ const ContactForm = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onSubmit={handleSubmit}
-            className="space-y-4 sm:space-y-5"
+            className="space-y-5"
           >
             {/* Error Banner */}
             {submitStatus === 'error' && (
               <motion.div
-                initial={{ opacity: 0, y: -8 }}
+                initial={{ opacity: 0, y: -6 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs sm:text-sm flex items-center gap-2.5"
+                className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs sm:text-sm flex items-center gap-2.5"
               >
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMessage}</span>
               </motion.div>
             )}
 
-            {/* Name Field */}
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-heading">
-                {t.contact.yourName}
-              </label>
-              <input
-                type="text"
-                name="name"
-                required
-                value={formData.name}
-                onChange={handleChange}
-                placeholder={isKhmer ? 'ឧ. លឹម មីនា' : 'e.g. Alex Johnson'}
-                disabled={isSubmitting}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-slate-900 dark:text-white placeholder-slate-400 text-sm outline-none transition-all duration-200 disabled:opacity-60"
-              />
-            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              {/* Name Field */}
+              <div>
+                <label className="block text-[11px] font-mono font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mb-2">
+                  {t.contact.yourName}
+                </label>
+                <input
+                  type="text"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder={isKhmer ? 'ឧ. លឹម មីនា' : 'Alex Johnson'}
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-500/20 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 text-sm outline-none transition-all duration-200 disabled:opacity-60"
+                />
+              </div>
 
-            {/* Email Field */}
-            <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-heading">
-                {t.contact.yourEmail}
-              </label>
-              <input
-                type="email"
-                name="email"
-                required
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="alex@enterprise.com"
-                disabled={isSubmitting}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-slate-900 dark:text-white placeholder-slate-400 text-sm outline-none transition-all duration-200 disabled:opacity-60"
-              />
+              {/* Email Field */}
+              <div>
+                <label className="block text-[11px] font-mono font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mb-2">
+                  {t.contact.yourEmail}
+                </label>
+                <input
+                  type="email"
+                  name="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="alex@company.com"
+                  disabled={isSubmitting}
+                  className="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-500/20 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 text-sm outline-none transition-all duration-200 disabled:opacity-60"
+                />
+              </div>
             </div>
 
             {/* Message Field */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 font-heading">
+              <label className="block text-[11px] font-mono font-medium text-zinc-600 dark:text-zinc-400 uppercase tracking-widest mb-2">
                 {t.contact.yourMessage}
               </label>
               <textarea
                 name="message"
                 required
-                rows={4}
+                rows={5}
                 value={formData.message}
                 onChange={handleChange}
                 placeholder={
@@ -192,22 +193,20 @@ const ContactForm = () => {
                     : 'Describe your project requirements, scope, or inquiry...'
                 }
                 disabled={isSubmitting}
-                className="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20 text-slate-900 dark:text-white placeholder-slate-400 text-sm outline-none transition-all duration-200 resize-none disabled:opacity-60"
+                className="w-full px-4 py-3 rounded-xl bg-zinc-50 dark:bg-zinc-950/70 border border-zinc-200 dark:border-white/[0.09] focus:border-indigo-500 dark:focus:border-indigo-400/70 focus:ring-2 focus:ring-indigo-500/20 text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-600 text-sm outline-none transition-all duration-200 resize-none disabled:opacity-60"
               />
             </div>
 
             {/* Submit Button */}
-            <motion.button
+            <button
               type="submit"
               disabled={isSubmitting}
-              whileHover={{ scale: isSubmitting ? 1 : 1.02 }}
-              whileTap={{ scale: isSubmitting ? 1 : 0.98 }}
-              className="w-full py-3.5 px-6 rounded-xl bg-violet-600 hover:bg-violet-700 disabled:bg-violet-600/60 text-white font-semibold text-sm shadow-lg shadow-violet-600/30 flex items-center justify-center gap-2.5 transition-all duration-200 font-heading cursor-pointer disabled:cursor-not-allowed"
+              className="w-full py-3.5 px-6 rounded-xl bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 disabled:bg-zinc-900/60 dark:disabled:bg-white/60 text-white dark:text-zinc-950 font-semibold text-sm flex items-center justify-center gap-2 transition-all duration-200 font-heading cursor-pointer disabled:cursor-not-allowed shadow-sm"
             >
               {isSubmitting ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>{isKhmer ? 'កំពុងផ្ញើ...' : 'Transmitting Inquiry...'}</span>
+                  <span>{isKhmer ? 'កំពុងផ្ញើ...' : 'Sending Inquiry...'}</span>
                 </>
               ) : (
                 <>
@@ -215,7 +214,7 @@ const ContactForm = () => {
                   <span>{t.contact.sendBtn || (isKhmer ? 'ផ្ញើសារ' : 'Send Message')}</span>
                 </>
               )}
-            </motion.button>
+            </button>
           </motion.form>
         )}
       </AnimatePresence>

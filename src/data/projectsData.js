@@ -4,6 +4,7 @@ import web2 from "../image/Web2.png";
 import web3 from "../image/Web3.png";
 import web4 from "../image/Web4.png";
 import web5 from "../image/Web5.png";
+import web6 from "../image/Web6.png";
 
 export const projectsData = [
   {
@@ -110,5 +111,26 @@ export const projectsData = [
     fallbackImage: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80",
     liveLink: "#",
     githubLink: "https://github.com/PheaMinea/Clothing-E-commerce.git"
+  },
+  {
+    id: 6,
+    num: "06",
+    category: {
+      en: "Full Stack Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+    },
+    title: {
+      en: "Student Attendance Management System",
+      kh: "ប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស"
+    },
+    description: {
+      en: "Developed a student attendance management system for recording, tracking, and reporting student attendance. The system supports class and student management, daily attendance records, and clear administrative dashboards.",
+      kh: "អភិវឌ្ឍប្រព័ន្ធគ្រប់គ្រងវត្តមានសិស្ស សម្រាប់កត់ត្រា តាមដាន និងរបាយការណ៍វត្តមានសិស្ស។ ប្រព័ន្ធនេះគាំទ្រការគ្រប់គ្រងសិស្ស និងថ្នាក់រៀន កំណត់វត្តមានប្រចាំថ្ងៃ និងផ្ទាំងគ្រប់គ្រងសម្រាប់អ្នកគ្រប់គ្រង។"
+    },
+    techStack: ["Java", "Spring Boot", "React.js", "MySQL"],
+    image: web6,
+    fallbackImage: web6,
+    liveLink: "#",
+    githubLink: "#"
   }
 ];

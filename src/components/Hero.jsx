@@ -1,12 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight } from 'lucide-react';
+import { Download, ArrowRight, Mail, MapPin, Terminal, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-import MagneticButton from './MagneticButton';
+import { GithubIcon, LinkedinIcon } from './Icons';
 
-// ============================================================================
-// Helper: Accurate Grapheme Cluster Segmentation (for smooth Khmer & English typing)
-// ============================================================================
 const getGraphemeSegments = (text) => {
   if (typeof Intl !== 'undefined' && Intl.Segmenter) {
     const segmenter = new Intl.Segmenter(undefined, { granularity: 'grapheme' });
@@ -15,107 +12,79 @@ const getGraphemeSegments = (text) => {
   return Array.from(text);
 };
 
-// ============================================================================
-// Inline SVG Tech Icons (100% Self-Contained)
-// ============================================================================
-const ReactIcon = ({ className = 'w-5 h-5' }) => (
-  <svg viewBox="-11.5 -10.23174 23 20.46348" className={`${className} fill-none stroke-[#61DAFB]`} strokeWidth="1.2">
-    <circle cx="0" cy="0" r="2.05" fill="#61DAFB" />
+const ReactIcon = ({ className = 'w-4 h-4' }) => (
+  <svg viewBox="-11.5 -10.23174 23 20.46348" className={`${className} fill-none stroke-[#0EA5E9] dark:stroke-[#61DAFB]`} strokeWidth="1.2">
+    <circle cx="0" cy="0" r="2.05" className="fill-[#0EA5E9] dark:fill-[#61DAFB]" />
     <ellipse rx="11" ry="4.2" />
     <ellipse rx="11" ry="4.2" transform="rotate(60)" />
     <ellipse rx="11" ry="4.2" transform="rotate(120)" />
   </svg>
 );
 
-const VueIcon = ({ className = 'w-5 h-5' }) => (
+const VueIcon = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" className={className}>
     <path fill="#4FC08D" d="M2 3h3.5L12 14 18.5 3H22L12 21 2 3z" />
     <path fill="#35495E" d="M6.5 3h3.5L12 7 14 3h3.5L12 13 6.5 3z" />
   </svg>
 );
 
-const NodeIcon = ({ className = 'w-5 h-5' }) => (
+const NodeIcon = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" className={`${className} fill-[#339933]`}>
     <path d="M12 2l9 5.2v10.4L12 23l-9-5.4V7.2L12 2zm0 2.3L4.8 8.5v7l7.2 4.3 7.2-4.3v-7L12 4.3z" />
   </svg>
 );
 
-const PythonIcon = ({ className = 'w-5 h-5' }) => (
+const PythonIcon = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" className={className}>
     <path fill="#3776AB" d="M11.927 2C6.98 2 7.288 4.148 7.288 4.148l.006 2.227h4.721v.668H5.321s-3.321.378-3.321 4.966c0 4.588 2.898 4.793 2.898 4.793h1.729v-2.428s-.096-2.898 2.846-2.898h4.896s2.73.044 2.73-2.656V4.793S17.472 2 11.927 2zm-2.65 1.543a.925.925 0 1 1 0 1.85.925.925 0 0 1 0-1.85z" />
     <path fill="#FFD438" d="M12.073 22c4.947 0 4.639-2.148 4.639-2.148l-.006-2.227h-4.721v-.668h6.694s3.321-.378 3.321-4.966c0-4.588-2.898-4.793-2.898-4.793h-1.729v2.428s.096 2.898-2.846 2.898h-4.896s-2.73-.044-2.73 2.656v3.029S6.528 22 12.073 22zm2.65-1.543a.925.925 0 1 1 0-1.85.925.925 0 0 1 0 1.85z" />
   </svg>
 );
 
-const LaravelIcon = ({ className = 'w-5 h-5' }) => (
+const LaravelIcon = ({ className = 'w-4 h-4' }) => (
   <svg viewBox="0 0 24 24" className={`${className} fill-[#FF2D20]`}>
     <path d="M10.82 2.15L3.89 6.16l6.93 4 6.94-4-6.94-4.01zm-7.6 5.37v8.03l6.93 4v-8.03l-6.93-4zm15.2 0l-6.93 4v8.03l6.93-4V7.52z" />
   </svg>
 );
 
-// ============================================================================
-// Framer Motion Animation Variants
-// ============================================================================
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
-    transition: {
-      staggerChildren: 0.16,
-      delayChildren: 0.15,
-    },
+    transition: { staggerChildren: 0.1, delayChildren: 0.08 },
   },
 };
 
 const itemVariants = {
-    hidden: { opacity: 0, y: 38 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.7,
-      ease: 'easeOut',
-    },
+    transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
   },
 };
 
 const Hero = () => {
-  // Safe extraction of context for bilingual support with standalone fallback
-  let isKhmer = false;
-  let t = null;
-  try {
-    const portfolio = usePortfolio();
-    if (portfolio) {
-      isKhmer = portfolio.isKhmer;
-      t = portfolio.t;
-    }
-  } catch {
-    // Graceful fallback if Hero is used outside PortfolioProvider
-    isKhmer = false;
-  }
+  const { t, isKhmer } = usePortfolio();
 
-  // ==========================================================================
-  // TYPEWRITER EFFECT (អក្សររត់ទៅមុខ រួចលុបរត់ថយក្រោយមកវិញ)
-  // ==========================================================================
   const wordsEn = [
-    'Full-Stack Software Engineer.',
-    'Frontend & UI/UX Architect.',
-    'Robust Backend Developer.',
-    'Passionate ICT Instructor.',
+    'Full-Stack Software Engineer',
+    'Frontend & UI/UX Architect',
+    'Backend & API Developer',
+    'ICT & Software Instructor',
   ];
 
   const wordsKh = [
-    'វិស្វករផ្នែកទន់ Full-Stack.',
-    'ស្ថាបត្យករ Frontend & UI/UX.',
-    'អ្នកជំនាញប្រព័ន្ធ Backend & API.',
-    'គ្រូបង្រៀនព័ត៌មានវិទ្យា SC Academy.',
+    'វិស្វករផ្នែកទន់ Full-Stack',
+    'ស្ថាបត្យករ Frontend & UI/UX',
+    'អ្នកជំនាញប្រព័ន្ធ Backend & API',
+    'គ្រូបង្រៀនជំនាញព័ត៌មានវិទ្យា (ICT)',
   ];
 
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
-  // Reset when language toggles
   useEffect(() => {
     setCurrentText('');
     setIsDeleting(false);
@@ -129,21 +98,15 @@ const Hero = () => {
     const currentSegments = getGraphemeSegments(currentText);
 
     let timer;
-
     if (!isDeleting && currentText === fullWord) {
-      // Finished typing full word: pause for 2.2 seconds
-      timer = setTimeout(() => {
-        setIsDeleting(true);
-      }, 2200);
+      timer = setTimeout(() => setIsDeleting(true), 2200);
     } else if (isDeleting && currentText === '') {
-      // Finished deleting: pause briefly, then advance to next role
       timer = setTimeout(() => {
         setIsDeleting(false);
         setCurrentWordIndex((prev) => (prev + 1) % words.length);
-      }, 350);
+      }, 300);
     } else {
-      // In process of typing (រត់ទៅមុខ) or deleting (រត់ថយក្រោយ)
-      const speed = isDeleting ? 40 : 85;
+      const speed = isDeleting ? 35 : 70;
       timer = setTimeout(() => {
         const targetLength = isDeleting
           ? currentSegments.length - 1
@@ -166,185 +129,227 @@ const Hero = () => {
   return (
     <section
       id="home"
-      className="relative pt-24 sm:pt-28 md:pt-32 pb-16 sm:pb-20 md:pb-24 overflow-hidden bg-transparent"
+      className="relative pt-10 sm:pt-16 md:pt-20 pb-20 sm:pb-24 md:pb-32 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-          
-          {/* =========================================================================
-              LEFT COLUMN: Staggered Content Entrance with Typewriter Running Text
-              ========================================================================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* LEFT COLUMN: Editorial Introduction */}
           <motion.div
             variants={containerVariants}
             initial="hidden"
             animate="visible"
-            className="lg:col-span-7 space-y-6 text-center lg:text-left"
+            className="lg:col-span-7 space-y-7 text-center lg:text-left"
           >
-            {/* 1. Status Badge */}
-            <motion.div variants={itemVariants}>
-              <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-slate-100/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 text-slate-800 dark:text-slate-200 text-xs font-semibold tracking-wider uppercase shadow-sm">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            {/* Status & Location Pill */}
+            <motion.div variants={itemVariants} className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-500/[0.08] border border-emerald-200 dark:border-emerald-500/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium tracking-wide">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500 dark:bg-emerald-400" />
                 </span>
                 <span className="font-heading">
-                  {isKhmer
-                    ? 'ត្រៀមខ្លួនសម្រាប់ឱកាសការងារថ្មីៗ'
-                    : 'AVAILABLE FOR NEW OPPORTUNITIES'}
+                  {t.hero.status}
                 </span>
+              </div>
+
+              <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.07] text-zinc-600 dark:text-zinc-400 text-xs font-mono">
+                <MapPin className="w-3.5 h-3.5 text-zinc-400 dark:text-zinc-500" />
+                <span>Phnom Penh, KH</span>
               </div>
             </motion.div>
 
-            {/* 2 & 3. Headings Section */}
-            <div className="space-y-3">
-              {/* 2. Main Heading */}
-              <motion.h2
-                variants={itemVariants}
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-slate-900 dark:text-white font-heading"
-              >
+            {/* Primary Display Heading */}
+            <motion.div variants={itemVariants} className="space-y-3">
+              <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-extrabold tracking-tight text-zinc-900 dark:text-white font-heading leading-[1.1]">
                 {isKhmer ? (
                   <>
                     សួស្តី ខ្ញុំគឺ{' '}
-                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-blue-500 font-extrabold">
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-sky-600 to-indigo-600 dark:from-indigo-400 dark:via-sky-300 dark:to-indigo-400">
                       មីនា
                     </span>
                   </>
                 ) : (
                   <>
-                    Hi, I'm{' '}
-                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-500 to-blue-500 font-extrabold">
+                    Hi, I&apos;m{' '}
+                    <span className="bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 via-sky-600 to-indigo-500 dark:from-white dark:via-indigo-200 dark:to-sky-300">
                       Minea
                     </span>
+                    <span className="text-indigo-600 dark:text-indigo-400">.</span>
                   </>
                 )}
-              </motion.h2>
+              </h1>
 
-              {/* 3. Sub-heading: TYPEWRITER RUNNING TEXT */}
-              <motion.div
-                variants={itemVariants}
-                className="min-h-[85px] sm:min-h-[110px] md:min-h-[135px] lg:min-h-[155px] flex items-center justify-center lg:justify-start"
-              >
-                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white font-heading">
+              {/* Dynamic Role Line */}
+              <div className="min-h-[2.5rem] sm:min-h-[3rem] flex items-center justify-center lg:justify-start">
+                <p className="text-xl sm:text-2xl lg:text-3xl font-semibold tracking-tight text-zinc-700 dark:text-zinc-300 font-heading flex items-center">
+                  <span className="text-indigo-600 dark:text-indigo-400 font-mono mr-2.5 text-lg sm:text-xl">&gt;</span>
                   <span>{currentText}</span>
-                  {/* Blinking Neon Cursor */}
                   <motion.span
                     animate={{ opacity: [1, 0, 1] }}
-                    transition={{ repeat: Infinity, duration: 0.75, ease: 'easeInOut' }}
-                    className="inline-block w-1.5 sm:w-2 h-[0.78em] ml-2 sm:ml-3 bg-violet-600 dark:bg-violet-400 rounded-full align-middle shadow-[0_0_12px_rgba(139,92,246,0.9)]"
+                    transition={{ repeat: Infinity, duration: 0.8, ease: 'easeInOut' }}
+                    className="inline-block w-[3px] h-6 sm:h-7 ml-1.5 bg-indigo-600 dark:bg-indigo-400 rounded-full"
                   />
-                </h1>
-              </motion.div>
-            </div>
-
-            {/* Subtext */}
-            <motion.p
-              variants={itemVariants}
-              className="text-sm sm:text-base font-semibold text-violet-600 dark:text-violet-400 font-heading tracking-wide uppercase"
-            >
-              {isKhmer
-                ? 'អភិវឌ្ឍនិងកសាងប្រព័ន្ធគេហទំព័រដែលមានស្តង់ដារ និងសុវត្ថិភាពខ្ពស់។'
-                : 'Architecting scalable web applications and digital solutions.'}
-            </motion.p>
-
-            {/* 4. Bio Description */}
-            <motion.p
-              variants={itemVariants}
-              className={`text-slate-600 dark:text-slate-400 font-body text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 ${
-                isKhmer ? 'leading-relaxed' : ''
-              }`}
-            >
-              {isKhmer
-                ? (t?.hero?.subtext ||
-                   'ខ្ញុំជានិស្សិតព័ត៌មានវិទ្យា និងជាគ្រូបង្រៀនកុំព្យូទ័រ ដែលមានជំនាញក្នុងការអភិវឌ្ឍចំណុចប្រទាក់អ្នកប្រើប្រាស់ (Frontend) និងរចនាសម្ព័ន្ធទិន្នន័យ (Backend) ដើម្បីដោះស្រាយបញ្ហាអាជីវកម្មជាក់ស្តែង។')
-                : 'I am an Information Technology undergraduate and ICT Instructor, specializing in engineering high-performance frontend interfaces and robust backend architectures to drive digital transformation.'}
-            </motion.p>
-
-            {/* 5. Magnetic Action Buttons */}
-            <motion.div
-              variants={itemVariants}
-              className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4"
-            >
-              {/* Primary Action Button: View My Work with Magnetic Effect */}
-              <MagneticButton>
-                <motion.a
-                  href="#projects"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-white bg-violet-600 hover:bg-violet-700 shadow-lg shadow-violet-600/30 transition-colors duration-200 font-heading text-sm sm:text-base group"
-                >
-                  <span>{isKhmer ? 'មើលស្នាដៃ' : 'View My Work'}</span>
-                  <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
-                </motion.a>
-              </MagneticButton>
-
-              {/* Secondary Action Button: Download CV with Magnetic Effect */}
-              <MagneticButton>
-                <motion.a
-                  href="#contact"
-                  onClick={() => window.print()}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-slate-900 dark:text-white bg-transparent border border-slate-300 dark:border-slate-700 hover:border-violet-500 dark:hover:border-violet-500 hover:bg-violet-500/10 transition-colors duration-200 font-heading text-sm sm:text-base shadow-sm"
-                >
-                  <Download className="w-4 h-4 text-violet-600 dark:text-violet-400" />
-                  <span>{isKhmer ? 'ទាញយកឯកសារ CV' : 'Download CV'}</span>
-                </motion.a>
-              </MagneticButton>
+                </p>
+              </div>
             </motion.div>
 
-            {/* 6. Tech Stack Row */}
+            {/* Concise Professional Bio */}
+            <motion.p
+              variants={itemVariants}
+              className={`text-zinc-600 dark:text-zinc-400 font-body text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 ${
+                isKhmer ? 'leading-loose' : ''
+              }`}
+            >
+              {t.hero.subtext}
+            </motion.p>
+
+            {/* Action Buttons + Quick Social Links */}
             <motion.div
               variants={itemVariants}
-              className="pt-6 border-t border-slate-200/80 dark:border-slate-800/80 flex flex-wrap items-center justify-center lg:justify-start gap-4"
+              className="pt-1 flex flex-wrap items-center justify-center lg:justify-start gap-3.5"
             >
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 font-heading">
-                Tech Stack:
+              <a
+                href="#projects"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-white dark:text-zinc-950 bg-zinc-900 dark:bg-white hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-200 font-heading text-sm sm:text-base shadow-sm group"
+              >
+                <span>{t.hero.btnWork}</span>
+                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+              </a>
+
+              <a
+                href="#contact"
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold text-zinc-800 dark:text-zinc-200 bg-white dark:bg-white/[0.04] border border-zinc-200 dark:border-white/[0.1] hover:border-zinc-300 dark:hover:border-white/[0.22] hover:bg-zinc-50 dark:hover:bg-white/[0.08] transition-all duration-200 font-heading text-sm sm:text-base shadow-sm dark:shadow-none"
+              >
+                <Download className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
+                <span>{t.hero.btnCv}</span>
+              </a>
+
+              <div className="flex items-center gap-2 pl-1 sm:pl-2">
+                <a
+                  href="https://github.com/PheaMinea"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub"
+                  className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] hover:bg-zinc-50 dark:hover:bg-white/[0.07] transition-all"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://linkedin.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] hover:bg-zinc-50 dark:hover:bg-white/[0.07] transition-all"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="mailto:contact@mineadev.online"
+                  aria-label="Email"
+                  className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] hover:bg-zinc-50 dark:hover:bg-white/[0.07] transition-all"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Minimalist Core Tech Strip */}
+            <motion.div
+              variants={itemVariants}
+              className="pt-6 border-t border-zinc-200/80 dark:border-white/[0.07] flex flex-wrap items-center justify-center lg:justify-start gap-3"
+            >
+              <span className="text-[11px] font-mono uppercase tracking-widest text-zinc-500 mr-1">
+                Core Stack
               </span>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2">
                 {techStack.map((tech) => {
                   const Icon = tech.icon;
                   return (
-                    <motion.div
+                    <div
                       key={tech.name}
-                      whileHover={{ scale: 1.15, y: -2 }}
-                      whileTap={{ scale: 0.95 }}
-                      title={tech.name}
-                      className="p-2.5 rounded-xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 hover:border-violet-500/60 dark:hover:border-violet-500/60 shadow-sm transition-colors duration-200 flex items-center justify-center cursor-pointer"
+                      className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white dark:bg-white/[0.03] border border-zinc-200/90 dark:border-white/[0.07] hover:border-zinc-300 dark:hover:border-white/[0.16] text-xs font-medium text-zinc-700 dark:text-zinc-300 transition-colors shadow-sm dark:shadow-none"
                     >
-                      <Icon className="w-5 h-5 shrink-0" />
-                    </motion.div>
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span>{tech.name}</span>
+                    </div>
                   );
                 })}
               </div>
             </motion.div>
           </motion.div>
 
-          {/* =========================================================================
-              RIGHT COLUMN: Continuous Vertical Floating Visuals with Strong Pulsing Glow
-              ========================================================================= */}
-          <div className="lg:col-span-5 flex flex-col items-center justify-center relative">
-            <motion.div
-              animate={{ y: [-22, 22, -22], rotate: [-1.5, 1.5, -1.5] }}
-              transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut' }}
-              className="relative"
-            >
-              {/* Strong Pulsing Radial Ambient Glow: blur-[100px], bg-violet-600/35 */}
-              <div className="absolute -inset-6 rounded-full bg-violet-600/35 blur-[100px] pointer-events-none -z-10 animate-pulse" />
+          {/* RIGHT COLUMN: Modern Editorial Portrait Frame */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
+            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
+              {/* Subtle Architectural Glow Behind Card */}
+              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-indigo-500/15 via-sky-500/10 to-transparent blur-2xl opacity-70 pointer-events-none" />
 
-              {/* Profile Image Container */}
-              <div className="w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96 rounded-full p-2.5 bg-gradient-to-tr from-violet-600 via-indigo-500 to-blue-500 shadow-[0_0_80px_rgba(139,92,246,0.4)]">
-                <div className="w-full h-full rounded-full bg-white dark:bg-slate-900 overflow-hidden flex items-center justify-center relative border-4 border-slate-50 dark:border-slate-950">
+              {/* Framed Portrait Card */}
+              <div className="relative rounded-[1.75rem] p-2.5 surface-card group">
+                <div className="relative aspect-[4/5] w-full rounded-[1.25rem] overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-white/[0.06]">
                   <img
                     src="/minea-profile.jpg"
                     alt="Minea — Full-Stack Software Engineer"
-                    className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/20 via-transparent to-transparent pointer-events-none" />
+
+                  {/* Tasteful Bottom Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/15 to-transparent" />
+
+                  {/* Bottom Identity Overlay */}
+                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+                    <div>
+                      <p className="text-xs font-mono text-indigo-300 uppercase tracking-wider">
+                        {isKhmer ? 'វិស្វករផ្នែកទន់' : 'Software Engineer'}
+                      </p>
+                      <p className="text-base font-bold text-white font-heading mt-0.5">
+                        Minea • Full-Stack Dev
+                      </p>
+                    </div>
+                    <div className="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white">
+                      10+ Projects
+                    </div>
+                  </div>
                 </div>
               </div>
-            </motion.div>
-          </div>
 
+              {/* Floating Top-Right Minimal Badge */}
+              <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-950/90 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.1] shadow-lg dark:shadow-xl absolute -top-4 -right-4">
+                <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/25 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
+                  <Terminal className="w-3.5 h-3.5" />
+                </div>
+                <div className="text-left">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Focus
+                  </p>
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-white font-heading">
+                    Full-Stack &amp; AI
+                  </p>
+                </div>
+              </div>
+
+              {/* Floating Bottom-Left Minimal Badge */}
+              <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-950/90 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.1] shadow-lg dark:shadow-xl absolute -bottom-4 -left-4">
+                <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
+                  <Sparkles className="w-3.5 h-3.5" />
+                </div>
+                <div className="text-left">
+                  <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                    Role
+                  </p>
+                  <p className="text-xs font-semibold text-zinc-900 dark:text-white font-heading">
+                    ICT Instructor
+                  </p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

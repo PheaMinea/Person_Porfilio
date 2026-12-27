@@ -1,140 +1,168 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, MapPin, Globe } from 'lucide-react';
+import { Mail, MapPin, Globe, Copy, Check, Briefcase } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import ContactForm from './ContactForm';
 
 const Contact = () => {
   const { t, isKhmer } = usePortfolio();
+  const [copied, setCopied] = useState(false);
+
+  const emailAddress = 'contact@mineadev.online';
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Fallback if clipboard API is unavailable
+    }
+  };
 
   return (
     <section
       id="contact"
-      className="py-16 md:py-24 relative bg-transparent transition-colors duration-300 overflow-hidden"
+      className="py-20 md:py-28 relative overflow-hidden border-t border-zinc-200/80 dark:border-white/[0.06]"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header with Scroll Reveal */}
+        {/* Section Header */}
         <motion.div
-          initial={{ opacity: 0, y: 42 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.3 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
-          className="text-center max-w-2xl mx-auto mb-12 sm:mb-14"
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-2xl space-y-3 mb-12 sm:mb-14"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-500/10 border border-violet-500/25 text-violet-600 dark:text-violet-400 text-xs font-semibold tracking-wider uppercase mb-2.5">
-            <span className="font-heading">{t.contact.tag}</span>
+          <div className="section-eyebrow">
+            <span>04</span>
+            <span className="text-indigo-300 dark:text-zinc-600">/</span>
+            <span>{t.contact.tag}</span>
           </div>
 
           <h2
-            className={`text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-white font-heading tracking-tight ${
+            className={`text-3xl sm:text-4xl font-bold text-zinc-900 dark:text-white font-heading tracking-tight ${
               isKhmer ? 'leading-relaxed' : 'leading-tight'
             }`}
           >
             {t.contact.heading}
           </h2>
 
-          <p
-            className={`mt-3 text-slate-600 dark:text-slate-400 text-sm sm:text-base font-body max-w-xl mx-auto ${
-              isKhmer ? 'leading-relaxed' : 'leading-relaxed'
-            }`}
-          >
+          <p className="text-zinc-600 dark:text-zinc-400 text-sm sm:text-base font-body leading-relaxed">
             {t.contact.subtext}
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start max-w-5xl mx-auto">
-          {/* Contact Details Card with Scroll Reveal */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          {/* Left Column: Direct Contact Details Card */}
           <motion.div
-            initial={{ opacity: 0, y: 42 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-            className="lg:col-span-5 p-6 sm:p-7 rounded-2xl bg-white/80 dark:bg-slate-900/80 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 shadow-sm space-y-5"
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5 p-6 sm:p-8 rounded-2xl surface-card space-y-6"
           >
-            <h3
-              className={`text-xl sm:text-2xl font-bold text-slate-900 dark:text-white font-heading ${
-                isKhmer ? 'leading-snug' : ''
-              }`}
-            >
-              {t.contact.infoTitle}
-            </h3>
+            <div className="space-y-2">
+              <h3 className="text-xl font-bold text-zinc-900 dark:text-white font-heading leading-snug">
+                {t.contact.infoTitle}
+              </h3>
+              <p className="text-zinc-600 dark:text-zinc-400 text-sm font-body leading-relaxed">
+                {t.contact.infoDesc}
+              </p>
+            </div>
 
-            <p
-              className={`text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-body leading-relaxed ${
-                isKhmer ? 'leading-relaxed' : ''
-              }`}
-            >
-              {t.contact.infoDesc}
-            </p>
-
-            <div className="space-y-4 pt-1">
-              <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
-                  <Mail className="w-4 h-4" />
+            <div className="space-y-3.5 pt-2 border-t border-zinc-200/70 dark:border-white/[0.06]">
+              {/* Email with Copy Action */}
+              <div className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/[0.06]">
+                <div className="flex items-center gap-3.5 min-w-0">
+                  <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-white/[0.04] border border-indigo-100 dark:border-white/[0.08] text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                      {t.contact.email}
+                    </p>
+                    <a
+                      href={`mailto:${emailAddress}`}
+                      className="text-sm font-medium text-zinc-900 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors truncate block"
+                    >
+                      {emailAddress}
+                    </a>
+                  </div>
                 </div>
-                <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
-                    {t.contact.email}
-                  </p>
-                  <a
-                    href="mailto:contact@mineadev.online"
-                    className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white hover:text-violet-600 dark:hover:text-violet-400 transition-colors font-body"
-                  >
-                    contact@mineadev.online
-                  </a>
-                </div>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="p-2 rounded-lg bg-white dark:bg-white/[0.04] hover:bg-zinc-100 dark:hover:bg-white/[0.1] border border-zinc-200 dark:border-white/[0.08] text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors shrink-0 cursor-pointer"
+                  title={copied ? 'Copied!' : 'Copy email'}
+                  aria-label="Copy email address"
+                >
+                  {copied ? (
+                    <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                  ) : (
+                    <Copy className="w-3.5 h-3.5" />
+                  )}
+                </button>
               </div>
 
-              <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+              {/* Location */}
+              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/[0.06]">
+                <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-white/[0.04] border border-indigo-100 dark:border-white/[0.08] text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <MapPin className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
                     {t.contact.location}
                   </p>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-900 dark:text-white font-body">
+                  <p className="text-sm font-medium text-zinc-900 dark:text-white font-body">
                     {t.contact.locationVal}
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5">
-                <div className="w-9 h-9 rounded-xl bg-violet-500/10 border border-violet-500/20 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+              {/* Live Platform */}
+              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/[0.06]">
+                <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-white/[0.04] border border-indigo-100 dark:border-white/[0.08] text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                   <Globe className="w-4 h-4" />
                 </div>
                 <div>
-                  <p className="text-[11px] uppercase font-bold text-slate-600 tracking-wider font-heading">
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
                     {t.contact.platform}
                   </p>
                   <a
                     href="https://mineadev.online"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs sm:text-sm font-semibold text-violet-600 dark:text-violet-400 hover:underline font-body"
+                    className="text-sm font-medium text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-indigo-200 hover:underline font-body"
                   >
                     mineadev.online
                   </a>
                 </div>
               </div>
-            </div>
 
-            <div className="pt-3.5 border-t border-slate-200/80 dark:border-slate-800/80">
-              <span className="text-[11px] font-semibold text-slate-600 uppercase tracking-wider block font-heading">
-                {t.contact.affiliation}
-              </span>
-              <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-300 mt-0.5 font-body">
-                {t.contact.affiliationVal}
-              </p>
+              {/* Current Position */}
+              <div className="flex items-center gap-3.5 p-3.5 rounded-xl bg-zinc-50 dark:bg-white/[0.02] border border-zinc-200/80 dark:border-white/[0.06]">
+                <div className="w-9 h-9 rounded-lg bg-indigo-50 dark:bg-white/[0.04] border border-indigo-100 dark:border-white/[0.08] text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-mono uppercase tracking-widest text-zinc-500">
+                    {t.contact.affiliation}
+                  </p>
+                  <p className="text-sm font-medium text-zinc-800 dark:text-zinc-200 font-body">
+                    {t.contact.affiliationVal}
+                  </p>
+                </div>
+              </div>
             </div>
           </motion.div>
 
-          {/* Right Column: Contact Form with Telegram Dispatch */}
+          {/* Right Column: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, y: 42 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
             <ContactForm />

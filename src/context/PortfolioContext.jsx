@@ -33,12 +33,12 @@ export const translations = {
       tag: 'ABOUT ME',
       heading: 'Engineering the Future of Digital Experiences',
       p1: 'As a Software Engineer and ICT Instructor, I bridge theoretical computer science principles with high-impact software engineering. My technical focus centers on architecting scalable, resilient web applications that solve complex institutional and enterprise challenges.',
-      p2: 'Through instructional leadership at SC Academy and end-to-end full-stack engineering, I deliver robust client interfaces, secure RESTful API ecosystems, and AI-assisted workflows built with maintainability, type safety, and clean architecture at their core.',
+      p2: 'Through ICT instruction and end-to-end full-stack engineering, I deliver robust client interfaces, secure RESTful API ecosystems, and AI-assisted workflows built with maintainability, type safety, and clean architecture at their core.',
       explore: 'Explore My Categorized Skills',
       stats: [
         {
           title: 'Academic & Instructional Excellence',
-          subtitle: 'ICT Pedagogy & Mentorship at SC Academy',
+          subtitle: 'ICT Pedagogy & Technical Mentorship',
         },
         {
           title: 'Full-Lifecycle Development',
@@ -73,12 +73,12 @@ export const translations = {
         {
           id: 'backend',
           title: 'Backend Frameworks & Runtimes',
-          skills: ['Node.js', 'Express.js', 'Laravel', 'FastAPI'],
+          skills: ['Node.js', 'Express.js', 'Laravel', 'FastAPI', 'Java', 'Spring Boot', 'C#', 'ASP.NET'],
         },
         {
           id: 'databases',
           title: 'Databases',
-          skills: ['MySQL', 'SQL Server'],
+          skills: ['MySQL', 'SQL Server', 'Oracle', 'SQLite'],
         },
         {
           id: 'tools',
@@ -96,7 +96,7 @@ export const translations = {
       items: [
         {
           num: '01',
-          title: 'SC Academy Platform',
+          title: 'Educational Management Platform',
           category: 'Full-Stack Educational Ecosystem',
           description:
             'Architected a comprehensive full-stack educational management platform featuring a secure admin dashboard, role-based access control, and a public-facing portal for seamless institutional operations.',
@@ -139,7 +139,7 @@ export const translations = {
       locationVal: 'Phnom Penh, Cambodia',
       platform: 'Live Platform',
       affiliation: 'Current Position',
-      affiliationVal: 'ICT & Software Instructor at SC Academy',
+      affiliationVal: 'Full-Stack Developer & ICT Instructor',
       yourName: 'Your Name *',
       yourEmail: 'Email Address *',
       yourMessage: 'Your Message *',
@@ -184,12 +184,12 @@ export const translations = {
       tag: 'អំពីខ្ញុំ',
       heading: 'កសាងបទពិសោធន៍ឌីជីថលដ៏ល្អឥតខ្ចោះ',
       p1: 'ក្នុងនាមជាវិស្វករផ្នែកទន់ និងជាគ្រូបង្រៀនជំនាញព័ត៌មានវិទ្យា (ICT) ខ្ញុំបានផ្សារភ្ជាប់មូលដ្ឋានគ្រឹះវិទ្យាសាស្ត្រកុំព្យូទ័រ ទៅនឹងការអភិវឌ្ឍប្រព័ន្ធកម្មវិធីជាក់ស្តែង។ ខ្ញុំផ្តោតសំខាន់លើការរៀបចំរចនាសម្ព័ន្ធគេហទំព័រដែលមានស្ថិរភាពខ្ពស់ និងអាចពង្រីកទំហំការងារបាន ដើម្បីដោះស្រាយតម្រូវការអាជីវកម្ម និងស្ថាប័ននានា។',
-      p2: 'តាមរយៈការបណ្តុះបណ្តាលនៅ SC Academy និងការអភិវឌ្ឍប្រព័ន្ធពេញលេញ (Full-Stack) ខ្ញុំធានាបាននូវការកសាងចំណុចប្រទាក់អ្នកប្រើប្រាស់ដ៏រលូន ប្រព័ន្ធ RESTful APIs ប្រកបដោយសុវត្ថិភាព និងដំណោះស្រាយបញ្ញាសិប្បនិម្មិត (AI) ដែលប្រកាន់ខ្ជាប់នូវស្តង់ដារកូដស្អាត និងប្រសិទ្ធភាពយូរអង្វែង។',
+      p2: 'តាមរយៈការបណ្តុះបណ្តាលជំនាញ ICT និងការអភិវឌ្ឍប្រព័ន្ធពេញលេញ (Full-Stack) ខ្ញុំធានាបាននូវការកសាងចំណុចប្រទាក់អ្នកប្រើប្រាស់ដ៏រលូន ប្រព័ន្ធ RESTful APIs ប្រកបដោយសុវត្ថិភាព និងដំណោះស្រាយបញ្ញាសិប្បនិម្មិត (AI) ដែលប្រកាន់ខ្ជាប់នូវស្តង់ដារកូដស្អាត និងប្រសិទ្ធភាពយូរអង្វែង។',
       explore: 'ស្វែងយល់ពីជំនាញបែងចែកតាមផ្នែក',
       stats: [
         {
           title: 'បទពិសោធន៍សិក្សា និងបង្រៀន',
-          subtitle: 'ការបណ្តុះបណ្តាល និងចែករំលែកចំណេះដឹងនៅ SC Academy',
+          subtitle: 'ការបណ្តុះបណ្តាល និងចែករំលែកចំណេះដឹងជំនាញ ICT',
         },
         {
           title: 'អភិវឌ្ឍប្រព័ន្ធពេញលេញ',
@@ -224,12 +224,12 @@ export const translations = {
         {
           id: 'backend',
           title: 'Backend Frameworks & Runtimes',
-          skills: ['Node.js', 'Express.js', 'Laravel', 'FastAPI'],
+          skills: ['Node.js', 'Express.js', 'Laravel', 'FastAPI', 'Java', 'Spring Boot', 'C#', 'ASP.NET'],
         },
         {
           id: 'databases',
           title: 'Databases (មូលដ្ឋានទិន្នន័យ)',
-          skills: ['MySQL', 'SQL Server'],
+          skills: ['MySQL', 'SQL Server', 'Oracle', 'SQLite'],
         },
         {
           id: 'tools',
@@ -247,7 +247,7 @@ export const translations = {
       items: [
         {
           num: '01',
-          title: 'SC Academy Platform',
+          title: 'ប្រព័ន្ធគ្រប់គ្រងការអប់រំ',
           category: 'ប្រព័ន្ធគ្រប់គ្រងការអប់រំ Full-Stack',
           description:
             'អភិវឌ្ឍប្រព័ន្ធគ្រប់គ្រងការអប់រំពេញលេញ ដែលរួមមានផ្ទាំងគ្រប់គ្រងទិន្នន័យ ប្រព័ន្ធសុវត្ថិភាពកំណត់សិទ្ធិអ្នកប្រើប្រាស់ និងគេហទំព័រសាធារណៈសម្រាប់ស្ថាប័នសិក្សា។',
@@ -290,7 +290,7 @@ export const translations = {
       locationVal: 'រាជធានីភ្នំពេញ, ប្រទេសកម្ពុជា',
       platform: 'គេហទំព័រផ្ទាល់',
       affiliation: 'តួនាទីបច្ចុប្បន្ន',
-      affiliationVal: 'គ្រូបង្រៀនជំនាញព័ត៌មានវិទ្យា (ICT) នៅ SC Academy',
+      affiliationVal: 'អ្នកអភិវឌ្ឍប្រព័ន្ធ Full-Stack និងគ្រូបង្រៀន ICT',
       yourName: 'ឈ្មោះរបស់អ្នក *',
       yourEmail: 'អាសយដ្ឋានអ៊ីមែល *',
       yourMessage: 'សាររបស់អ្នក *',
@@ -315,10 +315,22 @@ export const PortfolioProvider = ({ children }) => {
     return 'en';
   });
 
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('portfolio_theme_mode') || 'light';
+    }
+    return 'light';
+  });
+
   useEffect(() => {
-    document.documentElement.classList.add('dark');
-    localStorage.setItem('portfolio_theme', 'dark');
-  }, []);
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    localStorage.setItem('portfolio_theme_mode', theme);
+  }, [theme]);
 
   useEffect(() => {
     document.documentElement.lang = language === 'kh' ? 'km' : 'en';
@@ -326,6 +338,7 @@ export const PortfolioProvider = ({ children }) => {
   }, [language]);
 
   const toggleLanguage = () => setLanguage((prev) => (prev === 'en' ? 'kh' : 'en'));
+  const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
   const t = translations[language] || translations.en;
 
@@ -334,6 +347,9 @@ export const PortfolioProvider = ({ children }) => {
       value={{
         language,
         toggleLanguage,
+        theme,
+        toggleTheme,
+        isDark: theme === 'dark',
         t,
         isKhmer: language === 'kh',
       }}
