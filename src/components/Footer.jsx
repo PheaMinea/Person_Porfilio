@@ -1,5 +1,5 @@
 import React from 'react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, TelegramIcon } from './Icons';
 import { Mail, ArrowUp } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
@@ -75,6 +75,15 @@ const Footer = () => {
               aria-label="Email via Gmail"
             >
               <Mail className="w-4 h-4" />
+            </a>
+            <a
+              href="https://t.me/PheaMineaIT"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-lg bg-zinc-50 dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.07] text-zinc-600 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-300 dark:hover:border-sky-400/40 transition-colors"
+              aria-label="Telegram"
+            >
+              <TelegramIcon className="w-4 h-4" />
             </a>
             <button
               type="button"

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Download, ArrowRight, Mail, MapPin, Terminal, Sparkles } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, TelegramIcon } from './Icons';
 import cvPdf from '../CV/Phea Minea (Backend developer (internship)).pdf';
 
 const getGraphemeSegments = (text) => {
@@ -253,6 +253,15 @@ const Hero = () => {
                   className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white hover:border-zinc-300 dark:hover:border-white/[0.2] hover:bg-zinc-50 dark:hover:bg-white/[0.07] transition-all"
                 >
                   <Mail className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://t.me/PheaMineaIT"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram"
+                  className="p-3 rounded-xl bg-white dark:bg-white/[0.03] border border-zinc-200 dark:border-white/[0.08] text-zinc-600 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-300 dark:hover:border-sky-400/40 hover:bg-sky-50/60 dark:hover:bg-sky-500/10 transition-all"
+                >
+                  <TelegramIcon className="w-4 h-4" />
                 </a>
               </div>
             </motion.div>

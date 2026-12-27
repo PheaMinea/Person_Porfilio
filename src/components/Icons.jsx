@@ -30,3 +30,18 @@ export const LinkedinIcon = ({ className = 'w-5 h-5' }) => (
     <circle cx="4" cy="4" r="2" />
   </svg>
 );
+
+export const TelegramIcon = ({ className = 'w-5 h-5' }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M21.5 3.5L2.5 10.8l6.8 2.4 2.4 6.8 3.6-4.1 4.2 3.1 2-15.5z" />
+    <path d="M9.3 13.2L21.5 3.5" />
+  </svg>
+);
