@@ -131,6 +131,6 @@ export const projectsData = [
     image: web6,
     fallbackImage: web6,
     liveLink: "#",
-    githubLink: "#"
+    githubLink: "https://github.com/PheaMinea/Student-Attendance-Management-System.git"
   }
 ];

@@ -5,7 +5,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #FAFAFA;
+    background-color: #FFFFFF;
     color-scheme: light;
   }
 
@@ -16,7 +16,7 @@
 
   body {
     font-family: 'Inter', 'Kantumruy Pro', sans-serif;
-    background-color: #FAFAFA;
+    background-color: #FFFFFF;
     color: #18181B;
   }
 
@@ -32,15 +32,15 @@
 
 @layer components {
   .surface-card {
-    @apply bg-white/85 dark:bg-zinc-900/55 backdrop-blur-xl border border-zinc-200/80 dark:border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03),0_12px_32px_-16px_rgba(0,0,0,0.08)] dark:shadow-glass;
+    @apply bg-white dark:bg-zinc-900/55 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.08] shadow-[0_1px_2px_rgba(0,0,0,0.03)] dark:shadow-glass;
   }
 
   .surface-card-hover {
-    @apply hover:border-zinc-300 dark:hover:border-white/[0.16] hover:bg-white dark:hover:bg-zinc-900/75 hover:shadow-[0_4px_24px_-8px_rgba(0,0,0,0.1)] dark:hover:shadow-glass transition-all duration-300;
+    @apply hover:border-zinc-300 dark:hover:border-white/[0.16] hover:bg-white dark:hover:bg-zinc-900/75 hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.08)] dark:hover:shadow-glass transition-all duration-300;
   }
 
   .section-eyebrow {
-    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-400/20 text-indigo-700 dark:text-indigo-300 text-[11px] font-mono font-medium tracking-widest uppercase;
+    @apply inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-100 dark:bg-indigo-500/10 border border-zinc-200/90 dark:border-indigo-400/20 text-zinc-700 dark:text-indigo-300 text-[11px] font-mono font-medium tracking-widest uppercase;
   }
 }
 
@@ -68,4 +68,88 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #6366F1;
+}
+
+/* Smooth infinite tech marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Silky Apple/Stripe-style breathing mesh animation */
+@keyframes mesh-float-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 5%, 0) scale(1.08);
+  }
+}
+
+@keyframes mesh-float-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-6%, 6%, 0) scale(1.06);
+  }
+}
+
+@keyframes mesh-float-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5%, -5%, 0) scale(1.09);
+  }
+}
+
+@keyframes beam-sway {
+  0%, 100% {
+    transform: rotate(-22deg) translateX(0px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: rotate(-22deg) translateX(70px);
+    opacity: 0.9;
+  }
+}
+
+.mesh-blob-1 {
+  animation: mesh-float-1 14s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mesh-blob-2 {
+  animation: mesh-float-2 17s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mesh-blob-3 {
+  animation: mesh-float-3 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.light-beam {
+  animation: beam-sway 12s ease-in-out infinite;
+  will-change: transform, opacity;
 }
