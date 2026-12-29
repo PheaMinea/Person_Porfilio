@@ -5,6 +5,7 @@ import web3 from "../image/Web3.png";
 import web4 from "../image/Web4.png";
 import web5 from "../image/Web5.png";
 import web6 from "../image/Web6.png";
+import web7 from "../image/Web7.png";
 
 export const projectsData = [
   {
@@ -132,5 +133,26 @@ export const projectsData = [
     fallbackImage: web6,
     liveLink: "#",
     githubLink: "https://github.com/PheaMinea/Student-Attendance-Management-System.git"
+  },
+  {
+    id: 7,
+    num: "07",
+    category: {
+      en: "Full Stack Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+    },
+    title: {
+      en: "Men's Clothing E-commerce",
+      kh: "វេបសាយលក់សម្លៀកបំពាក់បុរស"
+    },
+    description: {
+      en: "Developed a men's clothing e-commerce platform with product browsing, shopping cart, order management, and customer-facing features.",
+      kh: "អភិវឌ្ឍវេបសាយលក់សម្លៀកបំពាក់បុរស ដោយមានមុខងារមើលផលិតផល កន្ត្រកទំនិញ ការគ្រប់គ្រងការកម្មង់ និងមុខងារសម្រាប់អតិថិជន។"
+    },
+    techStack: ["Python", "FastAPI", "React.js", "Tailwind CSS"],
+    image: web7,
+    fallbackImage: web7,
+    liveLink: "#",
+    githubLink: "https://github.com/PheaMinea/Men-s-Clothing-E-commerce.git"
   }
 ];
