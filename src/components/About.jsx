@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Code2, MonitorSmartphone, FolderCheck, HeartHandshake } from 'lucide-react';
+import { ArrowRight, Server, Database, FolderCheck, ShieldCheck } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 
 const cardContainerVariants = {
@@ -23,7 +23,7 @@ const cardItemVariants = {
 const About = () => {
   const { t, isKhmer } = usePortfolio();
 
-  const statIcons = [Code2, MonitorSmartphone, FolderCheck, HeartHandshake];
+  const statIcons = [Server, Database, FolderCheck, ShieldCheck];
 
   return (
     <section
@@ -95,7 +95,7 @@ const About = () => {
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {t.about.stats.map((card, index) => {
-                const IconComponent = statIcons[index] || Code2;
+                const IconComponent = statIcons[index] || Server;
                 return (
                   <motion.div
                     key={index}

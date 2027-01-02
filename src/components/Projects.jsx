@@ -11,14 +11,15 @@ const Projects = () => {
   const filters = [
     { id: 'all', label: isKhmer ? 'ទាំងអស់' : 'All Projects' },
     { id: 'frontend', label: 'Frontend' },
-    { id: 'fullstack', label: 'Full-Stack' },
+    { id: 'backend', label: 'Backend' },
   ];
 
   const filteredProjects = projectsData.filter((project) => {
     if (filter === 'all') return true;
     const catEn = (project.category?.en || '').toLowerCase();
     if (filter === 'frontend') return catEn.includes('frontend');
-    if (filter === 'fullstack') return catEn.includes('full stack') || catEn.includes('full-stack');
+    if (filter === 'backend')
+      return catEn.includes('backend') || catEn.includes('full stack') || catEn.includes('full-stack');
     return true;
   });
 

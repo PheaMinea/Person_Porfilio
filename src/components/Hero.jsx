@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Download, ArrowRight, Mail, MapPin, Terminal, Sparkles } from 'lucide-react';
+import { Download, ArrowRight, Mail, MapPin, Terminal } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext';
 import { GithubIcon, LinkedinIcon, TelegramIcon } from './Icons';
 import cvPdf from '../CV/Phea Minea (Backend developer (internship)).pdf';
@@ -291,48 +291,35 @@ const Hero = () => {
             </motion.div>
           </motion.div>
 
-          {/* RIGHT COLUMN: Modern Editorial Portrait Frame */}
+          {/* RIGHT COLUMN: Modern Circular Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="lg:col-span-5 flex flex-col items-center lg:items-end"
           >
-            <div className="relative w-full max-w-[360px] sm:max-w-[390px]">
-              {/* Subtle Architectural Glow Behind Card */}
-              <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-tr from-indigo-500/15 via-sky-500/10 to-transparent blur-2xl opacity-70 pointer-events-none" />
+            <div className="relative w-full max-w-[290px] sm:max-w-[330px]">
+              {/* Subtle Architectural Glow Behind Circle */}
+              <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-indigo-500/20 via-sky-500/15 to-transparent blur-2xl opacity-75 pointer-events-none" />
 
-              {/* Framed Portrait Card */}
-              <div className="relative rounded-[1.75rem] p-2.5 surface-card group">
-                <div className="relative aspect-[4/5] w-full rounded-[1.25rem] overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/70 dark:border-white/[0.06]">
-                  <img
-                    src="/minea-profile.jpg"
-                    alt="Minea — Full-Stack Software Engineer"
-                    className="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
+              {/* Framed Circular Portrait with Gradient Outline */}
+              <div className="relative rounded-full p-[3px] bg-gradient-to-tr from-indigo-500 via-sky-400 to-emerald-400 shadow-[0_0_32px_-6px_rgba(99,102,241,0.45)] dark:shadow-[0_0_36px_-6px_rgba(56,189,248,0.35)] group">
+                <div className="rounded-full p-1.5 bg-white dark:bg-[#09090B]">
+                  <div className="relative aspect-square w-full rounded-full overflow-hidden bg-gradient-to-b from-slate-100 via-indigo-50/40 to-zinc-200 dark:from-zinc-800/70 dark:via-zinc-900 dark:to-zinc-950 ring-1 ring-indigo-500/20 dark:ring-white/10">
+                    <img
+                      src="/minea-profile.png"
+                      alt="Minea — Full-Stack Software Engineer"
+                      className="w-full h-full object-cover object-top translate-y-2 transition-transform duration-500 ease-out group-hover:scale-[1.01]"
+                    />
 
-                  {/* Tasteful Bottom Gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-950/15 to-transparent" />
-
-                  {/* Bottom Identity Overlay */}
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                    <div>
-                      <p className="text-xs font-mono text-indigo-300 uppercase tracking-wider">
-                        {isKhmer ? 'វិស្វករផ្នែកទន់' : 'Software Engineer'}
-                      </p>
-                      <p className="text-base font-bold text-white font-heading mt-0.5">
-                        Minea • Full-Stack Dev
-                      </p>
-                    </div>
-                    <div className="px-2.5 py-1 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 text-[11px] font-mono text-white">
-                      10+ Projects
-                    </div>
+                    {/* Subtle Bottom Vignette */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/35 via-transparent to-transparent pointer-events-none" />
                   </div>
                 </div>
               </div>
 
-              {/* Floating Top-Right Minimal Badge */}
-              <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-950/90 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.1] shadow-lg dark:shadow-xl absolute -top-4 -right-4">
+              {/* Floating Bottom-Right Minimal Badge */}
+              <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-950/90 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.1] shadow-lg dark:shadow-xl absolute bottom-3 -right-4">
                 <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-400/25 flex items-center justify-center text-indigo-600 dark:text-indigo-300">
                   <Terminal className="w-3.5 h-3.5" />
                 </div>
@@ -341,24 +328,21 @@ const Hero = () => {
                     Focus
                   </p>
                   <p className="text-xs font-semibold text-zinc-900 dark:text-white font-heading">
-                    Full-Stack &amp; AI
+                    Backend &amp; APIs
                   </p>
                 </div>
               </div>
+            </div>
 
-              {/* Floating Bottom-Left Minimal Badge */}
-              <div className="hidden sm:flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-white/95 dark:bg-zinc-950/90 backdrop-blur-xl border border-zinc-200/90 dark:border-white/[0.1] shadow-lg dark:shadow-xl absolute -bottom-4 -left-4">
-                <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-400/25 flex items-center justify-center text-emerald-600 dark:text-emerald-300">
-                  <Sparkles className="w-3.5 h-3.5" />
-                </div>
-                <div className="text-left">
-                  <p className="text-[10px] font-mono uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
-                    Role
-                  </p>
-                  <p className="text-xs font-semibold text-zinc-900 dark:text-white font-heading">
-                    ICT Instructor
-                  </p>
-                </div>
+            {/* Clean Identity Pill Below Circle */}
+            <div className="mt-5 w-full max-w-[290px] sm:max-w-[330px] flex items-center justify-center text-center px-4 py-3 rounded-2xl surface-card">
+              <div>
+                <p className="text-[11px] font-mono text-indigo-600 dark:text-indigo-300 uppercase tracking-wider">
+                  {isKhmer ? 'អ្នកអភិវឌ្ឍប្រព័ន្ធ Backend' : 'Backend Developer'}
+                </p>
+                <p className="text-sm sm:text-base font-bold text-zinc-900 dark:text-white font-heading mt-0.5">
+                  Minea • Backend Dev
+                </p>
               </div>
             </div>
           </motion.div>

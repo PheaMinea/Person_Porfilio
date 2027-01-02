@@ -83,6 +83,35 @@ export const FastApiIcon = ({ className = 'w-5 h-5' }) => (
   </svg>
 );
 
+export const JavaIcon = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" className={className}>
+    <path fill="#EA2D2E" d="M9.6 15.8s-.9.5.6.7c1.9.2 2.9.2 5-.2 0 0 .6.3 1.3.6-4.7 2-10.6-.1-6.9-1.1zm-.6-2.7s-1 .7.5.9c2 .2 3.6.2 6.4-.3 0 0 .4.4 1 .6-5.6 1.6-11.8.1-7.9-1.2z" />
+    <path fill="#007396" d="M13.3 9.7c1.1 1.3-.3 2.5-.3 2.5s2.9-1.5 1.6-3.4c-1.2-1.7-2.2-2.6 2.9-5.5 0 0-7.9 2-4.2 6.4z" />
+    <path fill="#EA2D2E" d="M18.9 17.8s.7.6-.8 1c-2.8.8-11.7 1.1-14.2 0-.9-.4.8-.9 1.3-1 .5-.1.8-.1.8-.1-.9-.7-6 1.3-2.6 1.8 9.4 1.5 17.1-.7 15.5-1.7z" />
+    <path fill="#007396" d="M10.1 10.4s-4.2 1-1.5 1.4c1.1.1 3.4.1 5.6-.1 1.7-.1 3.5-.4 3.5-.4s-.6.3-1.1.6c-4.3 1.1-12.5.6-10.1-.6 2-.9 3.6-.9 3.6-.9zm7.6 4.4c4.4-2.3 2.3-4.5.9-4.2-.3.1-.5.1-.5.1s.1-.2.4-.3c2.8-1 4.9 2.9-.9 4.5 0 0 .1-.1.1-.1z" />
+    <path fill="#EA2D2E" d="M14.3 1.5s2.4 2.4-2.3 6.1c-3.8 3-.9 4.7 0 6.6-2.2-2-3.8-3.7-2.7-5.3 1.6-2.4 6-3.5 5-7.4z" />
+    <path fill="#007396" d="M10.7 21.8c4.2.3 10.6-.2 10.8-2.1 0 0-.3.7-3.5 1.3-3.6.7-8 .6-10.7.2 0 0 .5.4 3.4.6z" />
+  </svg>
+);
+
+export const SpringBootIcon = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" className={`${className} fill-[#6DB33F]`}>
+    <path d="M21.8 6.4l-9-5.2a1.6 1.6 0 0 0-1.6 0l-9 5.2A1.6 1.6 0 0 0 1.4 7.8v10.4a1.6 1.6 0 0 0 .8 1.4l9 5.2a1.6 1.6 0 0 0 1.6 0l9-5.2a1.6 1.6 0 0 0 .8-1.4V7.8a1.6 1.6 0 0 0-.8-1.4zM12 18.2a5.2 5.2 0 0 1-5.2-5.2c0-2.1 1.2-3.9 3-4.7l.7 1.4a3.6 3.6 0 1 0 3 0l.7-1.4c1.8.8 3 2.6 3 4.7a5.2 5.2 0 0 1-5.2 5.2zm-.8-11h1.6v5.2h-1.6V7.2z" />
+  </svg>
+);
+
+export const CSharpIcon = ({ className = 'w-5 h-5' }) => (
+  <div className={`${className} bg-[#68217A] rounded flex items-center justify-center shrink-0`}>
+    <span className="font-bold text-white text-[9px] leading-none font-mono">C#</span>
+  </div>
+);
+
+export const AspNetIcon = ({ className = 'w-5 h-5' }) => (
+  <div className={`${className} bg-[#512BD4] rounded flex items-center justify-center shrink-0`}>
+    <span className="font-bold text-white text-[7.5px] leading-none font-mono">.NET</span>
+  </div>
+);
+
 export const MySqlIcon = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" className={`${className} fill-[#4479A1]`}>
     <path d="M12 2C6.48 2 2 4.02 2 6.5s4.48 4.5 10 4.5 10-2.02 10-4.5S17.52 2 12 2zm0 7c-4.41 0-8-1.57-8-3.5S7.59 2 12 2s8 1.57 8 3.5S16.41 9 12 9zm8 3.5c0 1.93-3.59 3.5-8 3.5s-8-1.57-8-3.5V9.82C5.59 11.16 8.57 12 12 12s6.41-.84 8-2.18v2.68zm0 5c0 1.93-3.59 3.5-8 3.5s-8-1.57-8-3.5v-2.68c1.59 1.34 4.57 2.18 8 2.18s6.41-.84 8-2.18v2.68z" />
@@ -92,6 +121,18 @@ export const MySqlIcon = ({ className = 'w-5 h-5' }) => (
 export const SqlServerIcon = ({ className = 'w-5 h-5' }) => (
   <svg viewBox="0 0 24 24" className={`${className} fill-[#CC292B]`}>
     <path d="M4 4h16v3H4zm0 6.5h16v3H4zm0 6.5h16v3H4z" />
+  </svg>
+);
+
+export const OracleIcon = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" className={`${className} fill-[#F80000]`}>
+    <path d="M8.5 7A5 5 0 0 0 8.5 17h7a5 5 0 0 0 0-10h-7zm0 2.6h7a2.4 2.4 0 0 1 0 4.8h-7a2.4 2.4 0 0 1 0-4.8z" />
+  </svg>
+);
+
+export const SqliteIcon = ({ className = 'w-5 h-5' }) => (
+  <svg viewBox="0 0 24 24" className={`${className} fill-[#003B57] dark:fill-[#4DA6D9]`}>
+    <path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm11.8 3.2c-2.6.8-5.3 3.7-6.9 7.3-.9 2-1.4 4-1.5 5.4l1.4-.3c.2-1.3.7-2.9 1.4-4.4 1.3-2.9 3.4-5.2 5.4-6.2l.2-1.8z" />
   </svg>
 );
 
@@ -128,8 +169,14 @@ export const skillIconMap = {
   'Express.js': ExpressIcon,
   'Laravel': LaravelIcon,
   'FastAPI': FastApiIcon,
+  'Java': JavaIcon,
+  'Spring Boot': SpringBootIcon,
+  'C#': CSharpIcon,
+  'ASP.NET': AspNetIcon,
   'MySQL': MySqlIcon,
   'SQL Server': SqlServerIcon,
+  'Oracle': OracleIcon,
+  'SQLite': SqliteIcon,
   'Git': GitIcon,
   'GitHub': GithubSkillIcon,
   'Vercel': VercelIcon,

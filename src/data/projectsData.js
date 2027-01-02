@@ -75,8 +75,8 @@ export const projectsData = [
     id: 4,
     num: "04",
     category: {
-      en: "Full Stack Development",
-      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+      en: "Backend Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Backend"
     },
     title: {
       en: "Digital Library Management System",
@@ -96,8 +96,8 @@ export const projectsData = [
     id: 5,
     num: "05",
     category: {
-      en: "Full Stack Development",
-      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+      en: "Backend Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Backend"
     },
     title: {
       en: "Clothing E-commerce Website",
@@ -117,8 +117,8 @@ export const projectsData = [
     id: 6,
     num: "06",
     category: {
-      en: "Full Stack Development",
-      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+      en: "Backend Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Backend"
     },
     title: {
       en: "Student Attendance Management System",
@@ -138,8 +138,8 @@ export const projectsData = [
     id: 7,
     num: "07",
     category: {
-      en: "Full Stack Development",
-      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Full Stack"
+      en: "Backend Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Backend"
     },
     title: {
       en: "Men's Clothing E-commerce",

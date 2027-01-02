@@ -15,7 +15,7 @@ export const translations = {
       greeting: "Hi, I'm Minea",
       subGreeting: 'Architecting scalable web applications and digital solutions.',
       subtext:
-        'I am an Information Technology undergraduate and ICT Instructor, specializing in engineering high-performance frontend interfaces and robust backend architectures to drive digital transformation.',
+        'I am an Information Technology undergraduate focused on Backend Development and Web Application Engineering — building reliable backend systems, RESTful APIs, and database-driven web applications with Node.js, Express.js, Laravel, and Python.',
       btnWork: 'View My Work',
       btnCv: 'Download CV',
       techRow: 'TECHNOLOGIES I WORK WITH',
@@ -31,34 +31,34 @@ export const translations = {
     },
     about: {
       tag: 'ABOUT ME',
-      heading: 'Engineering the Future of Digital Experiences',
-      p1: 'As a Software Engineer and ICT Instructor, I bridge theoretical computer science principles with high-impact software engineering. My technical focus centers on architecting scalable, resilient web applications that solve complex institutional and enterprise challenges.',
-      p2: 'Through ICT instruction and end-to-end full-stack engineering, I deliver robust client interfaces, secure RESTful API ecosystems, and AI-assisted workflows built with maintainability, type safety, and clean architecture at their core.',
+      heading: 'Building Reliable Backend Systems & Web Applications',
+      p1: 'I am an Information Technology undergraduate with a strong interest in Backend Development and Web Application Engineering. I focus on building backend systems, developing RESTful APIs, managing databases, and creating reliable web applications.',
+      p2: 'I have hands-on project experience with Node.js, Express.js, Laravel, and Python. I am eager to improve my technical skills and gain practical experience as a Junior Backend Developer.',
       explore: 'Explore My Categorized Skills',
       stats: [
         {
-          title: 'Academic & Instructional Excellence',
-          subtitle: 'ICT Pedagogy & Technical Mentorship',
+          title: 'Backend & API Engineering',
+          subtitle: 'RESTful APIs with Node.js, Express, Laravel & Python',
         },
         {
-          title: 'Full-Lifecycle Development',
-          subtitle: 'Architecture, Testing & Deployment',
+          title: 'Database Management',
+          subtitle: 'Schema Design, Queries & Relational Databases',
         },
         {
-          title: '10+ Scalable Projects',
-          subtitle: 'Production Web Platforms & AI Utilities',
+          title: 'Hands-On Web Projects',
+          subtitle: 'Reliable Backend Systems & Web Applications',
         },
         {
-          title: 'Committed to Clean Code',
-          subtitle: 'Maintainability, Security & Performance',
+          title: 'Clean & Reliable Code',
+          subtitle: 'Maintainability, Security & Continuous Growth',
         },
       ],
     },
     skills: {
       tag: 'MY SKILLS',
-      heading: 'Technologies I Master',
+      heading: 'Technologies I Work With',
       subtext:
-        'A rigorously categorized technical stack spanning foundational languages, reactive frontend architectures, scalable backend runtimes, relational databases, and modern DevOps tooling.',
+        'Core programming languages, backend frameworks, relational databases, frontend libraries, and developer tools I use to build RESTful APIs and reliable web applications.',
       categories: [
         {
           id: 'languages',
@@ -91,7 +91,7 @@ export const translations = {
       tag: 'FEATURED PROJECTS',
       heading: 'Some of My Recent Work',
       subtext:
-        'Engineered case studies showcasing enterprise full-stack web platforms, generative AI desktop engines, and real-time management architectures.',
+        'Hands-on web applications and backend systems — including e-commerce platforms, management systems, and RESTful APIs built with FastAPI, Spring Boot, ASP.NET Core, React, and MySQL.',
       viewProject: 'View Project',
       items: [
         {
@@ -128,18 +128,18 @@ export const translations = {
     },
     contact: {
       tag: 'GET IN TOUCH',
-      heading: "Let's Engineer Something Exceptional",
+      heading: "Let's Connect & Build Together",
       subtext:
-        'Seeking a dedicated Software Engineer for enterprise frontend development, scalable backend systems, or ICT educational consulting? Reach out directly.',
-      infoTitle: 'Direct Inquiries & Collaboration',
+        'Looking for a Junior Backend Developer to build backend systems, RESTful APIs, or reliable web applications? Feel free to reach out directly.',
+      infoTitle: 'Direct Contact & Opportunities',
       infoDesc:
-        'Available for full-time engineering roles, technical advisory, and institutional pedagogy consulting.',
+        'Open to Junior Backend Developer roles, internships, and web application development collaborations.',
       email: 'Email',
       location: 'Location',
       locationVal: 'Phnom Penh, Cambodia',
       platform: 'Live Platform',
       affiliation: 'Current Position',
-      affiliationVal: 'Full-Stack Developer & ICT Instructor',
+      affiliationVal: 'IT Undergraduate & Junior Backend Developer',
       yourName: 'Your Name *',
       yourEmail: 'Email Address *',
       yourMessage: 'Your Message *',
@@ -166,7 +166,7 @@ export const translations = {
       greeting: 'សួស្តី ខ្ញុំគឺ មីនា',
       subGreeting: 'អភិវឌ្ឍនិងកសាងប្រព័ន្ធគេហទំព័រដែលមានស្តង់ដារ និងសុវត្ថិភាពខ្ពស់។',
       subtext:
-        'ខ្ញុំជានិស្សិតព័ត៌មានវិទ្យា និងជាគ្រូបង្រៀនកុំព្យូទ័រ ដែលមានជំនាញក្នុងការអភិវឌ្ឍចំណុចប្រទាក់អ្នកប្រើប្រាស់ (Frontend) និងរចនាសម្ព័ន្ធទិន្នន័យ (Backend) ដើម្បីដោះស្រាយបញ្ហាអាជីវកម្មជាក់ស្តែង។',
+        'ខ្ញុំជានិស្សិតថ្នាក់បរិញ្ញាបត្រផ្នែកព័ត៌មានវិទ្យា ដែលផ្តោតលើការអភិវឌ្ឍប្រព័ន្ធ Backend និងវិស្វកម្មកម្មវិធីគេហទំព័រ — កសាងប្រព័ន្ធ Backend, RESTful APIs និងកម្មវិធីគេហទំព័រដែលមានស្ថិរភាពជាមួយ Node.js, Express.js, Laravel និង Python។',
       btnWork: 'មើលស្នាដៃ',
       btnCv: 'ទាញយកឯកសារ CV',
       techRow: 'បច្ចេកវិទ្យាស្នូលដែលខ្ញុំប្រើប្រាស់',
@@ -182,34 +182,34 @@ export const translations = {
     },
     about: {
       tag: 'អំពីខ្ញុំ',
-      heading: 'កសាងបទពិសោធន៍ឌីជីថលដ៏ល្អឥតខ្ចោះ',
-      p1: 'ក្នុងនាមជាវិស្វករផ្នែកទន់ និងជាគ្រូបង្រៀនជំនាញព័ត៌មានវិទ្យា (ICT) ខ្ញុំបានផ្សារភ្ជាប់មូលដ្ឋានគ្រឹះវិទ្យាសាស្ត្រកុំព្យូទ័រ ទៅនឹងការអភិវឌ្ឍប្រព័ន្ធកម្មវិធីជាក់ស្តែង។ ខ្ញុំផ្តោតសំខាន់លើការរៀបចំរចនាសម្ព័ន្ធគេហទំព័រដែលមានស្ថិរភាពខ្ពស់ និងអាចពង្រីកទំហំការងារបាន ដើម្បីដោះស្រាយតម្រូវការអាជីវកម្ម និងស្ថាប័ននានា។',
-      p2: 'តាមរយៈការបណ្តុះបណ្តាលជំនាញ ICT និងការអភិវឌ្ឍប្រព័ន្ធពេញលេញ (Full-Stack) ខ្ញុំធានាបាននូវការកសាងចំណុចប្រទាក់អ្នកប្រើប្រាស់ដ៏រលូន ប្រព័ន្ធ RESTful APIs ប្រកបដោយសុវត្ថិភាព និងដំណោះស្រាយបញ្ញាសិប្បនិម្មិត (AI) ដែលប្រកាន់ខ្ជាប់នូវស្តង់ដារកូដស្អាត និងប្រសិទ្ធភាពយូរអង្វែង។',
+      heading: 'កសាងប្រព័ន្ធ Backend និងកម្មវិធីគេហទំព័រដែលមានស្ថិរភាព',
+      p1: 'ខ្ញុំជានិស្សិតថ្នាក់បរិញ្ញាបត្រផ្នែកព័ត៌មានវិទ្យា (Information Technology) ដែលមានចំណាប់អារម្មណ៍ខ្លាំងលើការអភិវឌ្ឍប្រព័ន្ធ Backend (Backend Development) និងវិស្វកម្មកម្មវិធីគេហទំព័រ (Web Application Engineering)។ ខ្ញុំផ្តោតសំខាន់លើការកសាងប្រព័ន្ធ Backend ការអភិវឌ្ឍ RESTful APIs ការគ្រប់គ្រងមូលដ្ឋានទិន្នន័យ និងការបង្កើតកម្មវិធីគេហទំព័រដែលមានស្ថិរភាពខ្ពស់។',
+      p2: 'ខ្ញុំមានបទពិសោធន៍អនុវត្តគម្រោងជាក់ស្តែងជាមួយ Node.js, Express.js, Laravel និង Python។ ខ្ញុំមានឆន្ទៈខ្ពស់ក្នុងការពង្រឹងជំនាញបច្ចេកទេស និងស្វែងរកបទពិសោធន៍ការងារជាក់ស្តែងក្នុងតួនាទីជា Junior Backend Developer។',
       explore: 'ស្វែងយល់ពីជំនាញបែងចែកតាមផ្នែក',
       stats: [
         {
-          title: 'បទពិសោធន៍សិក្សា និងបង្រៀន',
-          subtitle: 'ការបណ្តុះបណ្តាល និងចែករំលែកចំណេះដឹងជំនាញ ICT',
+          title: 'វិស្វកម្ម Backend & API',
+          subtitle: 'RESTful APIs ជាមួយ Node.js, Express, Laravel & Python',
         },
         {
-          title: 'អភិវឌ្ឍប្រព័ន្ធពេញលេញ',
-          subtitle: 'រចនាសម្ព័ន្ធ, ការធ្វើតេស្ត និងការដាក់ដំណើរការ',
+          title: 'ការគ្រប់គ្រងមូលដ្ឋានទិន្នន័យ',
+          subtitle: 'រចនារចនាសម្ព័ន្ធ, Queries និងប្រព័ន្ធទិន្នន័យ',
         },
         {
-          title: '១០+ គម្រោងស្តង់ដារ',
-          subtitle: 'ប្រព័ន្ធគេហទំព័រជាក់ស្តែង & បច្ចេកវិទ្យា AI',
+          title: 'គម្រោងគេហទំព័រជាក់ស្តែង',
+          subtitle: 'ប្រព័ន្ធ Backend និងកម្មវិធីគេហទំព័រដែលមានស្ថិរភាព',
         },
         {
-          title: 'សរសេរកូដប្រកបដោយគុណភាព',
-          subtitle: 'ស្តង់ដារសុវត្ថិភាព និងប្រសិទ្ធភាពយូរអង្វែង',
+          title: 'កូដស្អាត និងមានស្ថិរភាព',
+          subtitle: 'សុវត្ថិភាព ប្រសិទ្ធភាព និងការអភិវឌ្ឍជំនាញជានិច្ច',
         },
       ],
     },
     skills: {
       tag: 'ជំនាញរបស់ខ្ញុំ',
-      heading: 'បច្ចេកវិទ្យាដែលខ្ញុំស្ទាត់ជំនាញ',
+      heading: 'បច្ចេកវិទ្យាដែលខ្ញុំប្រើប្រាស់',
       subtext:
-        'ការចាត់ថ្នាក់ជំនាញបច្ចេកទេសយ៉ាងម៉ត់ចត់ រួមមានភាសាសរសេរកូដស្នូល បណ្ណាល័យ Frontend ប្រព័ន្ធ Backend មូលដ្ឋានទិន្នន័យ និងឧបករណ៍ដាក់ដំណើរការកម្មវិធី។',
+        'ភាសាសរសេរកូដស្នូល, Frameworks សម្រាប់ Backend, មូលដ្ឋានទិន្នន័យ, បណ្ណាល័យ Frontend និងឧបករណ៍អភិវឌ្ឍន៍ដែលខ្ញុំប្រើសម្រាប់កសាង RESTful APIs និងកម្មវិធីគេហទំព័រដែលមានស្ថិរភាព។',
       categories: [
         {
           id: 'languages',
@@ -242,7 +242,7 @@ export const translations = {
       tag: 'គម្រោងលេចធ្លោ',
       heading: 'ស្នាដៃ និងគម្រោងវិស្វកម្មថ្មីៗ',
       subtext:
-        'គម្រោងជាក់ស្តែងដែលបង្ហាញពីការអភិវឌ្ឍប្រព័ន្ធគេហទំព័រកម្រិតសហគ្រាស កម្មវិធី AI Desktop និងប្រព័ន្ធគ្រប់គ្រងស្ថាប័ន។',
+        'គម្រោងកម្មវិធីគេហទំព័រ និងប្រព័ន្ធ Backend ជាក់ស្តែង — រួមមានវេបសាយពាណិជ្ជកម្មអនឡាញ ប្រព័ន្ធគ្រប់គ្រង និង RESTful APIs ដែលអភិវឌ្ឍជាមួយ FastAPI, Spring Boot, ASP.NET Core, React និង MySQL។',
       viewProject: 'មើលគម្រោង',
       items: [
         {
@@ -279,18 +279,18 @@ export const translations = {
     },
     contact: {
       tag: 'ទំនាក់ទំនង',
-      heading: 'កសាងដំណោះស្រាយឌីជីថលរួមគ្នា',
+      heading: 'ភ្ជាប់ទំនាក់ទំនង និងសហការជាមួយគ្នា',
       subtext:
-        'កំពុងស្វែងរកវិស្វករផ្នែកទន់សម្រាប់ការអភិវឌ្ឍប្រព័ន្ធ Frontend កម្រិតខ្ពស់ រចនាសម្ព័ន្ធ Backend ឬការពិគ្រោះយោបល់កម្មវិធីសិក្សា ICT? សូមទាក់ទងមកខ្ញុំដោយផ្ទាល់។',
-      infoTitle: 'ការសហការ និងព័ត៌មានទំនាក់ទំនង',
+        'កំពុងស្វែងរក Junior Backend Developer សម្រាប់កសាងប្រព័ន្ធ Backend, RESTful APIs ឬកម្មវិធីគេហទំព័រដែលមានស្ថិរភាព? សូមទាក់ទងមកខ្ញុំដោយផ្ទាល់។',
+      infoTitle: 'ព័ត៌មានទំនាក់ទំនង និងឱកាសការងារ',
       infoDesc:
-        'បើកទទួលការងារវិស្វកម្មផ្នែកទន់ពេញម៉ោង ការពិគ្រោះយោបល់បច្ចេកទេស និងការបណ្តុះបណ្តាលស្ថាប័ន។',
+        'បើកទទួលឱកាសការងារជា Junior Backend Developer, កម្មសិក្សា (Internship) និងការសហការអភិវឌ្ឍកម្មវិធីគេហទំព័រ។',
       email: 'អ៊ីមែល',
       location: 'ទីតាំង',
       locationVal: 'រាជធានីភ្នំពេញ, ប្រទេសកម្ពុជា',
       platform: 'គេហទំព័រផ្ទាល់',
       affiliation: 'តួនាទីបច្ចុប្បន្ន',
-      affiliationVal: 'អ្នកអភិវឌ្ឍប្រព័ន្ធ Full-Stack និងគ្រូបង្រៀន ICT',
+      affiliationVal: 'និស្សិតព័ត៌មានវិទ្យា និង Junior Backend Developer',
       yourName: 'ឈ្មោះរបស់អ្នក *',
       yourEmail: 'អាសយដ្ឋានអ៊ីមែល *',
       yourMessage: 'សាររបស់អ្នក *',
