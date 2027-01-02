@@ -6,6 +6,7 @@ import web4 from "../image/Web4.png";
 import web5 from "../image/Web5.png";
 import web6 from "../image/Web6.png";
 import web7 from "../image/Web7.png";
+import web8 from "../image/Web8.jpg";
 
 export const projectsData = [
   {
@@ -154,5 +155,26 @@ export const projectsData = [
     fallbackImage: web7,
     liveLink: "#",
     githubLink: "https://github.com/PheaMinea/Men-s-Clothing-E-commerce.git"
+  },
+  {
+    id: 8,
+    num: "08",
+    category: {
+      en: "Backend Development",
+      kh: "ការអភិវឌ្ឍប្រព័ន្ធ Backend"
+    },
+    title: {
+      en: "Restaurant & Food Delivery Platform",
+      kh: "វេបសាយភោជនីយដ្ឋាន និងសេវាដឹកជញ្ជូនអាហារ"
+    },
+    description: {
+      en: "Developed a Khmer-language restaurant and online food delivery platform featuring menu browsing, dish search, shopping cart, user authentication, and order management.",
+      kh: "អភិវឌ្ឍវេបសាយភោជនីយដ្ឋាន និងសេវាដឹកជញ្ជូនអាហារជាភាសាខ្មែរ ដែលមានមុខងារមើលម៉ឺនុយមុខម្ហូប ស្វែងរកអាហារ កន្ត្រកទំនិញ ប្រព័ន្ធគណនីអ្នកប្រើប្រាស់ និងការគ្រប់គ្រងការកម្មង់។"
+    },
+    techStack: ["Laravel API", "React.js", "Tailwind CSS"],
+    image: web8,
+    fallbackImage: web8,
+    liveLink: "#",
+    githubLink: "https://github.com/PheaMinea/Food-Ecommerce-Shop.git"
   }
 ];
